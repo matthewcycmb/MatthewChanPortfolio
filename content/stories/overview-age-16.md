@@ -1,11 +1,5 @@
-26,000 downloads & 5 figures in revenue\
-4,000 people on the Android waitlist\
-now building [konvoinstall.com](https://konvoinstall.com)
+built & launched [Konvo](https://konvoinstall.com) on iPhone, Chrome and Android\
+35K+ downloads, 5M+ organic views, solo.\
+$0 CAC & 5 figures in revenue
 
-hit 12.5k followers on [@matthewasherelol](https://www.instagram.com/matthewasherelol/)\
-roughly 10M organic views on instagram\
-hit [2.1M views](https://www.instagram.com/p/Dd0TQrPo5mZ/) on a video in 24 hours
-
-published my story on [Starter Story](https://www.starterstory.com/stories/konvoinstall-com)
-
-z fellows interview
+grew [@matthewasherelol](https://www.instagram.com/matthewasherelol/) to 13.1k+ followers & 10.2M+ views

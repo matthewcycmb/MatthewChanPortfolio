@@ -1,5 +1,25 @@
 # Matthew Chan: retained interview notes
 
+## December 17, 2026 homepage follow-up
+
+Matthew asked for “studying @ Crimson Global Academy” and “35,000+ downloads, solo.” He wants his portrait to the left of the introduction, the Academy feature above the Konvo story link, just the two bullets at @12 and “35K+ downloads, 5M+ organic views, solo.” at @16.
+
+## December 17, 2026 overview and timeline follow-up
+
+Matthew requested the Vancouver, Canada introduction with Crimson Global Academy linked to its Canadian site. He supplied the shorter @15 and @16 lists and confirmed four straight hackathon wins in a follow-up. He now gives three days for the Hall of Hacks build and 250K+ organic views overall.
+
+The Work page returns to three entries. The homepage drops the extra Academy, Reel, Starter Story and Z Fellows lines. Keep “I love building” and the separate Konvo journal. Matthew wants his LinkedIn Experience titles and descriptions for Strive and the four hackathons. The dates stay in the timeline column and the Smii photo caption credits Julia Sung.
+
+## December 17, 2026 Konvo cover and introduction
+
+Matthew supplied the replacement homepage sentence in `content/stories/home-intro.md` and identified the three-phone cover as outdated. The 35,000+ figure and the school introduction stay unchanged.
+
+## December 17, 2026 LinkedIn update
+
+Matthew asked to match the portfolio to [his LinkedIn profile](https://www.linkedin.com/in/matthew-chan-12546339b/). He now lists Grade 11 at Crimson Global Academy from November 2026. The IB entry belongs to Port Moody Secondary, which ended in November. He still describes himself as 16 and based in Vancouver.
+
+His current experience covers building Konvo solo, creating videos for @matthewasherelol, founding Hall of Hacks in June–July, and six competitions. His projects include Reef Defenders, Gesture Arcade and Kairo. Keep the short timeline, his credit to Julia Sung for Smii, and the original dated accounts. His newer posts describe getting the free Chrome extension approved, an Academy feature, and the Android release after buying a phone to test on.
+
 ## October 28 follow-up: refresh onboarding and exact wording
 
 Matthew asks to update the public onboarding gallery from his current `konvo-current-onboarding-gallery.html`, then commit and push the changes. The supplied report now identifies version 2.5.7, build 290, with 59 screens and variations. Use the complete current set, including saved designs, under his existing authorization to preserve the supplied names and chat previews. The source repository remains read-only. The preview continues to show the first two screens and the current paywall.

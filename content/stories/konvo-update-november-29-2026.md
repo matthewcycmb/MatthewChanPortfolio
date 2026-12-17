@@ -1,0 +1,1 @@
+I spent 12 hours building a free Chrome extension so I could go straight to my Instagram messages on my computer too. I thought review would take two weeks. [It got approved in 36 hours](https://www.linkedin.com/posts/matthew-chan-12546339b_my-chrome-extension-got-approved-after-activity-7532827590097788928-QTi-).

@@ -1,1 +1,1 @@
-At 15, Julia Sung and I built Smii, a voice-AI video journal, in seven hours and won **first place and a $1,000 CAD team prize** at the Vancouver TechTO × Althra hackathon. We came up with the idea together. I built the app and helped with the pitch; Julia handled most of the pitch. We were the only high school team.
+Built Smii, a voice-AI video journaling app, with one teammate in 7 hours.

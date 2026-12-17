@@ -1,1 +1,1 @@
-I’m building Konvo on my own after school and on weekends, with help from Claude Code and Codex. I handle product design, testing, App Store submissions, pricing, marketing and video editing. I use Codex to implement and debug code.
+I’m building Konvo on my own after school and on weekends, with help from Claude Code and Codex. I handle product design, testing, releases, pricing, marketing and video editing. I use Codex to implement and debug code.

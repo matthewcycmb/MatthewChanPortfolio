@@ -1,1 +1,1 @@
-Hall of Hacks is a database of winning hackathon projects from Devpost, so people can look through what wins and get inspired for their own projects.
+I collected 50+ winning projects from Devpost and built a database so people could see what wins hackathons. The site got 20,000+ visits.

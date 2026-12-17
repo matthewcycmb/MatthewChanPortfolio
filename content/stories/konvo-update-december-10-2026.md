@@ -1,0 +1,1 @@
+I spent $150 on an Android phone just to get Konvo on Google Play. By the time [it got approved](https://www.linkedin.com/posts/matthew-chan-12546339b_my-app-got-approved-on-android-after-activity-7536949743781003265-bcPI), I’d gone through 53 builds and three back-to-back rejections. Over 5,000 people had joined the Android waitlist.

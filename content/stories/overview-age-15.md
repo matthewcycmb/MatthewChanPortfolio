@@ -1,7 +1,7 @@
-won 1st and placed in 4 hackathons ‼️
+won 4 straight hackathons (including 1 judged by YC founders)
 
-built [hallofhackss.com](https://hallofhackss.com/)
+built [hallofhackss.com](https://hallofhackss.com/) in 3 days
 
-3,000 users & 200,000+ organic views in 14 days
+20K+ site visits & 250K+ organic views
 
 started posting on [@matthewasherelol](https://www.instagram.com/matthewasherelol/)

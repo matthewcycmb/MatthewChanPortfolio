@@ -64,4 +64,12 @@ export const konvoUpdates: KonvoUpdate[] = [
     id: 'october-28-2026', month: 'October 28, 2026', date: '2026-10-28', title: 'Building from customer requests',
     preview: 'konvo-update-october-28-2026', sections: [], template: false,
   },
+  {
+    id: 'november-29-2026', month: 'November 29, 2026', date: '2026-11-29', title: 'Bringing Konvo to Chrome',
+    preview: 'konvo-update-november-29-2026', sections: [], template: false,
+  },
+  {
+    id: 'december-10-2026', month: 'December 10, 2026', date: '2026-12-10', title: 'Getting Konvo on Google Play',
+    preview: 'konvo-update-december-10-2026', sections: [], template: false,
+  },
 ];

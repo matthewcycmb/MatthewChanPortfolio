@@ -1,15 +1,23 @@
 import Link from 'next/link';
+import { photos } from '@/content/photos';
 import { homeIntro, ageOverview } from '@/content/portfolio';
+import { Photo } from '@/components/photo';
 import { Story } from '@/components/story';
 import { PortfolioPage } from '@/components/portfolio-page';
 
 export default function Home() {
   return <PortfolioPage currentPage="home">
     <header className="intro">
-      <h1>HEY, I&apos;M MATTHEW</h1>
+      <div className="intro-profile">
+        <Photo photo={photos.profile} variant="thumbnail" />
+        <div className="intro-copy">
+          <h1>HEY, I&apos;M MATTHEW</h1>
+          <Story slug={homeIntro.story} />
+        </div>
+      </div>
       <section className="intro-project" aria-labelledby="intro-project-heading">
         <h2 id="intro-project-heading"><a href={homeIntro.href} target="_blank" rel="noreferrer">{homeIntro.label}</a></h2>
-        <div className="intro-copy"><Story slug={homeIntro.story} /></div>
+        <Story slug={homeIntro.projectStory} />
         <Link className="intro-story-link" href={homeIntro.storyLink.href}>{homeIntro.storyLink.label}</Link>
       </section>
     </header>

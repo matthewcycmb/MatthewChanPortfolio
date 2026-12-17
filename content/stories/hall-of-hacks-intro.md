@@ -1,1 +1,1 @@
-Hall of Hacks is a database of winning hackathon projects from Devpost, so people can look through what wins and get inspired for their own projects. It reached around 3,000 users in its first month, and my launch Reel got around 197,000 views.
+I built Hall of Hacks in 3 days so people could look through winning hackathon projects and get ideas for their own. I collected 50+ projects from Devpost. The site got 20,000+ visits, and my videos about it got 250,000+ organic views.

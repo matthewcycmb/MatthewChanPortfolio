@@ -1,1 +1,1 @@
-Konvo opens straight to your Instagram messages and removes your Reels, Feed and Explore pages. As of October 28, 2026, it has 26,000 downloads, 4,000 people on the Android waitlist and five figures in revenue.
+Konvo opens straight to your Instagram messages and removes your Reels, Feed and Explore pages. As of December 17, 2026, Konvo has **35,000+ downloads**, **5M+ organic views** and **five figures in revenue**.

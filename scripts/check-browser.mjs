@@ -9,6 +9,38 @@ const testEmbeds = process.env.PORTFOLIO_TEST_EMBEDS === '1';
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
 const report = { externalPlayersTested: testEmbeds, layouts: [], reading: [], errors: [], checks: [], thirdPartyAccessibility: [] };
 const routes = ['/', '/work', '/timeline', '/work/konvo', '/work/hall-of-hacks', '/work/konvo/onboarding'];
+const konvoCover = '/images/konvo-cover-dec-2026.webp';
+const konvoPhones = '/images/konvo-phones-dec-2026.webp';
+const timelineIds = [
+  'roblox', 'content', 'coding', 'strive', 'reef-defenders', 'hackathon',
+  'snorx', 'asku', 'hall-of-hacks', 'investify', 'konvo', 'konvo-android',
+].map((id) => 'chapter-' + id);
+const schoolURL = 'https://www.crimsonglobalacademy.school/ca';
+const profilePhoto = '/images/matthew-chan.webp';
+async function checkHome(page) {
+  assert.equal(await page.getByRole('link', { name: 'Crimson Global Academy' }).getAttribute('href'), schoolURL);
+  assert.equal(await page.locator('.intro-profile .photo-print').getAttribute('href'), profilePhoto);
+  assert.match(await page.locator('.intro-copy').innerText(), /Vancouver, Canada and studying @/);
+  assert.match(await page.locator('.intro-project').innerText(), /35,000\+ downloads, solo\./);
+  assert.match(await page.getByRole('link', { name: 'The Horowitz Andreessen Academy' }).getAttribute('href'), /activity-7536169386970202112-/);
+  assert.equal(await page.getByRole('link', { name: 'read the konvo story...' }).getAttribute('href'), '/work/konvo');
+  assert.equal(await page.locator('#age-12 + ul li').count(), 2);
+  assert.equal(await page.locator('[aria-labelledby="age-12"] img').count(), 0);
+  assert.match(await page.locator('#age-16 + .age-lines').innerText(), /35K\+ downloads, 5M\+ organic views, solo\./);
+  assert.doesNotMatch(await page.locator('.age-overview').innerText(), /Starter Story|z fellows/i);
+}
+async function checkTimeline(page) {
+  assert.deepEqual(await page.locator('.timeline > li').evaluateAll((entries) => entries.map((entry) => entry.id)), timelineIds);
+  assert.doesNotMatch((await page.locator('.timeline-heading h3').allTextContents()).join('\n'), /\b20\d{2}\b/);
+  assert.match(await page.locator('#chapter-hackathon').innerText(), /Julia Sung/);
+}
+async function checkProjectLinks(page) {
+  assert.deepEqual(await page.locator('main a').evaluateAll((links) => links.map((link) => link.getAttribute('href'))), [
+    '/work/konvo', '/work/hall-of-hacks', 'https://www.instagram.com/matthewasherelol/',
+  ]);
+  const thumbnail = page.locator('.work-link[href="/work/konvo"] img');
+  assert.ok(decodeURIComponent(await thumbnail.getAttribute('src')).includes(konvoCover));
+}
 async function configurePage(page) {
   // Local layout checks should not depend on third-party players finishing requests.
   if (!testEmbeds) await page.route('https://**/*', (route) => route.abort());
@@ -36,14 +68,19 @@ try {
       assert.deepEqual(anchors, []);
       assert.equal(await page.locator('h1').count(), 1);
       assert.equal(await page.locator('a[href^="file:"]').count(), 0);
+      assert.equal(await page.locator('link[rel="icon"]').evaluate((icon) => new URL(icon.href).pathname), '/icon.png');
       if (['/', '/work', '/timeline'].includes(route)) {
         const nav = page.getByRole('navigation', { name: 'Main navigation' });
         assert.deepEqual(await nav.locator('a').evaluateAll((anchors) => anchors.map((a) => a.getAttribute('href'))), ['/', '/work', '/timeline', 'https://www.linkedin.com/in/matthew-chan-12546339b/']);
         assert.equal(await page.locator('.home-mark').getAttribute('href'), '/');
+        assert.ok(decodeURIComponent(await page.locator('.home-mark img').getAttribute('src')).includes(profilePhoto));
         assert.equal(await nav.locator('[aria-current="page"]').count(), 1);
         assert.equal(await nav.locator('[aria-current="page"]').getAttribute('href'), route);
         assert.equal(await page.locator('.work-list > li').count(), route === '/work' ? 3 : 0);
-        assert.equal(await page.locator('.timeline > li').count(), route === '/timeline' ? 6 : 0);
+        if (route === '/timeline') await checkTimeline(page);
+        else assert.equal(await page.locator('.timeline > li').count(), 0);
+        if (route === '/') await checkHome(page);
+        if (route === '/work') await checkProjectLinks(page);
         assert.equal(await page.locator('.age-chapter').count(), route === '/' ? 3 : 0);
       }
       assert.equal(await page.locator('iframe').evaluateAll((frames) => frames.every((frame) => Boolean(frame.title.trim()))), true);
@@ -68,6 +105,10 @@ try {
         if (route === '/work/konvo') await page.screenshot({ path: `artifacts/konvo-opening-${width}.png` });
       }
       if (route === '/work/konvo') {
+        const cover = page.locator('.case-product-cover a');
+        assert.equal(await cover.getAttribute('href'), konvoCover);
+        assert.ok(decodeURIComponent(await cover.locator('img').getAttribute('src')).includes(konvoCover));
+        assert.equal(await page.locator('.case-mockups a').getAttribute('href'), konvoPhones);
         const visibleWords = (await page.locator('main').innerText()).trim().split(/\s+/).length;
         assert.equal(await page.locator('.reading-details[open]').count(), 0);
         assert.equal(await page.locator('.monthly-preview-photo .photo-print:visible').count(), 4);
@@ -80,6 +121,11 @@ try {
         assert.equal(await page.locator('#update-september-1-2026 .monthly-preview p').count(), 1);
         assert.equal(await page.locator('#update-september-1-2026 details').count(), 0);
         assert.match(await page.locator('#update-october-28-2026').innerText(), /Both are still in development/);
+        assert.equal(await page.locator('#update-november-29-2026 .monthly-preview p').count(), 1);
+        assert.equal(await page.locator('#update-december-10-2026 .monthly-preview p').count(), 1);
+        assert.equal(await page.getByRole('link', { name: 'Google Play', exact: true }).getAttribute('href'), 'https://play.google.com/store/apps/details?id=com.matthewchan.konvo');
+        assert.equal(await page.getByRole('link', { name: 'Chrome Web Store', exact: true }).getAttribute('href'), 'https://chromewebstore.google.com/detail/konvo-dms-only/idgmjfcejigebpealmimgjebhfnfjcnj');
+        assert.equal(await page.locator('.monthly-placeholders').count(), 0);
         const note = page.locator('#update-october-16-18-2026');
         assert.match(await note.innerText(), /72 hours redesigning Konvo's onboarding pages from October 16 to 18/);
         assert.equal(await note.locator('details').count(), 0);
@@ -192,6 +238,13 @@ try {
   await reduced.keyboard.press('Tab');
   assert.equal(await reduced.evaluate(() => document.activeElement?.textContent), 'Skip to content');
   report.checks.push('Reduced motion and keyboard skip link work.');
+  const portrait = reduced.locator('.intro-profile .photo-print');
+  await portrait.focus();
+  await reduced.keyboard.press('Enter');
+  await reduced.locator('.intro-profile dialog[open] img').evaluate((image) => image.decode());
+  await reduced.keyboard.press('Escape');
+  assert.equal(await portrait.evaluate((link) => link === document.activeElement), true);
+  report.checks.push('The profile portrait opens by keyboard and restores focus on Escape.');
   await reduced.goto(base + '/work/konvo', { waitUntil: 'domcontentloaded' });
   const reducedSummary = reduced.locator('#update-july-2026-api summary');
   await reducedSummary.focus();
@@ -220,15 +273,26 @@ try {
   const nojs = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   await configurePage(nojs);
   await nojs.goto(base, { waitUntil: 'domcontentloaded' });
+  await checkHome(nojs);
+  await nojs.locator('.intro-profile .photo-print').click();
+  await nojs.waitForURL(base + profilePhoto);
+  await nojs.goBack();
+  await nojs.waitForURL(base + '/');
   assert.equal(await nojs.locator('.timeline').count(), 0);
   assert.equal(await nojs.locator('.work-list').count(), 0);
   await nojs.locator('.home-header a[href="/timeline"]').click();
   await nojs.waitForURL(base + '/timeline');
-  assert.equal(await nojs.locator('.timeline>li').count(), 6);
+  await checkTimeline(nojs);
   assert.equal(await nojs.locator('.timeline details').count(), 0);
   await nojs.locator('.home-header a[href="/work"]').click();
   await nojs.waitForURL(base + '/work');
+  await checkProjectLinks(nojs);
   await nojs.locator('.work-link[href="/work/konvo"]').click();
+  await nojs.waitForURL('**/work/konvo');
+  await nojs.locator('.case-product-cover a').click();
+  await nojs.waitForURL(base + konvoCover);
+  assert.equal(await nojs.locator('img').evaluate((img) => img.naturalWidth), 2250);
+  await nojs.goBack();
   await nojs.waitForURL('**/work/konvo');
   assert.equal(await nojs.locator('.demo iframe').count(), 1);
   assert.equal(await nojs.getByRole('link', { name: 'Watch the Konvo demo on YouTube' }).getAttribute('href'), 'https://www.youtube.com/watch?v=aq84DJg2bcY');

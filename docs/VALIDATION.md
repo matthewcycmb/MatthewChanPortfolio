@@ -1,3 +1,23 @@
+# December 17, 2026 homepage, Work and competition entries
+
+Compared Strive and the four hackathon titles and descriptions with Matthew’s LinkedIn Experience section. Confirmed that the month appears only in the timeline column, Julia Sung is credited below the TechTO photo and the school link reaches the Canadian site. Checked the three main Work links and the shorter homepage. The Hall of Hacks journal preserves the launch Reel’s historical result separately from total reach.
+
+`npm run check`, `PORTFOLIO_REVIEW=1 npm run build` and the browser checks passed. All 24 layouts had zero overflow, page errors or automated accessibility findings. Reviewed the mobile and desktop screenshots, keyboard and reduced-motion checks, no-JavaScript navigation and production HTML for review-only placeholders.
+
+# December 17, 2026 Konvo cover refresh
+
+Checked the exact homepage text, the Work thumbnail, the framed Konvo cover and the transparent image in the origin story. Confirmed both exports are 2250 × 1500 with no EXIF, XMP or IPTC metadata. The framed image opens at full resolution on tap and without JavaScript. The transparent copy opens by keyboard and restores focus after Escape.
+
+`npm run check`, `PORTFOLIO_REVIEW=1 npm run build` and all 24 browser layouts passed. Inspected the rendered HTML for old image links and review-only placeholders, and reviewed mobile and desktop screenshots. The gallery still has 59 screens.
+
+# December 17, 2026 LinkedIn refresh
+
+Compared the portfolio with Matthew’s LinkedIn experience, projects, education and launch posts. Checked the public links to the three project demos, two additional stores and three posts. The sources and scope of the self-reported figures are in `docs/CLAIMS.md`.
+
+`npm run check` passed, including five publication tests. `PORTFOLIO_REVIEW=1 npm run build` passed. Inspected all eight generated HTML documents for local paths, photo placeholders, review text and superseded current figures. Checked the updated text on all six portfolio pages.
+
+Ran `node scripts/check-browser.mjs` against the production build at 1440, 768, 390 and 320 pixels. All 24 layouts passed without horizontal overflow, page errors or automated accessibility findings. Checked both storefront link names, the three project links, timeline order, keyboard controls, reduced motion, all 59 gallery items and reading without JavaScript. Reviewed desktop and mobile screenshots. The browser suite excluded external player contents.
+
 # October 28 follow-up: build-290 onboarding gallery
 
 Refreshed the gallery with all 59 records from the supplied version-2.5.7, build-290 report, in source order. Captured 55 current previews with reduced motion and retained four supplied archived student stills whose live previews are unavailable. The welcome image uses a clear frame at 0.5 seconds from its supplied animation. All images were visually reviewed, carry no EXIF/XMP or private source metadata, and match the ignored publication manifest. The source report still byte-matches its private pre-export snapshot; no Instamessages files were changed.

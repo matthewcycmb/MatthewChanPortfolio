@@ -8,7 +8,7 @@ const handwriting = localFont({ src: './fonts/dancing-script-latin.woff2', varia
 
 export const metadata: Metadata = {
   title: 'Matthew Chan',
-  description: 'I’m Matthew, a student in Vancouver building Konvo: DMs Only. My projects, the decisions behind them, and what I’m learning along the way.',
+  description: 'I’m Matthew, a student from Vancouver, Canada. I’m building Konvo: DMs Only. My projects, the decisions behind them, and what I’m learning along the way.',
   openGraph: { title: 'Matthew Chan', description: 'A few things I’ve built. A few things I’ve learned.', type: 'website' },
   robots: { index: true, follow: true },
 };

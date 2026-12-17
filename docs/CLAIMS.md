@@ -1,5 +1,36 @@
 # Claims and asset audit
 
+## December 17, 2026 homepage follow-up
+
+The introduction links to [Matthew’s December 8 post](https://www.linkedin.com/posts/matthew-chan-12546339b_i-got-featured-by-a16z-academy-after-activity-7536169386970202112-NpiF) about the feature. The name follows [The Horowitz Andreessen Academy](https://theacademysf.com/). The download total comes from the later December update.
+
+## December 17, 2026 profile photo
+
+Matthew supplied his portrait and asked to display it as the logo and beside his introduction. The homepage and navigation share the full-frame 800 × 800 WebP. The 96 × 96 browser icon uses the same photo. Both exports omit source metadata. The screenshots identifying the old logo and homepage were used only as references.
+
+## December 17, 2026 overview follow-up
+
+Matthew explicitly reconfirmed “I won 4 straight hackathons in a row” after reviewing the discrepancy with his [LinkedIn Experience](https://www.linkedin.com/in/matthew-chan-12546339b/details/experience/). This is his first-person account. The four named hackathon entries show two first places, fourth at XD Hacks and an honorable mention at UBC MET. The specific four consecutive wins remain unidentified. Keep the individual results as listed. The [TechTO event page](https://luma.com/techto-hackaton-web-summit-may-10-2026) lists three judges who founded YC-backed companies.
+
+His latest three-day Hall of Hacks build and 250,000+ overall organic views supersede the earlier week and 200,000+ total. The unchanged 20,000+ site visits, first-month user estimates and individual launch Reel views are separate measures. No independent verification status changed.
+
+## December 17, 2026 Konvo product images
+
+The new cover and transparent copy use Konvo’s November demo inbox, the blocking screen from its public site and a native five-minute unlock preview. The demo banner identifies sample conversations. The inbox rows and dimmed text behind the unlock sheet were checked against the app’s local sample data. No real account details, access codes or personal messages were used. These illustrate the interface and make no claims about customer activity or a particular shipping build.
+
+Only the reviewed, metadata-free compositions are public. The older three-phone assets were retired. The historical App Store panels, timeline listing, demo recording and onboarding gallery are unchanged.
+
+## December 17, 2026 LinkedIn update
+
+These are Matthew’s public accounts as of December 17. They update the current summaries only. No independent verification flags changed. Earlier measurement questions remain open.
+
+- [Experience](https://www.linkedin.com/in/matthew-chan-12546339b/details/experience/) lists 35,000+ cumulative Konvo downloads, 5M+ organic views, $0 CAC and five figures in revenue. Keep the stated CAC wording. Its calculation, the view window and platforms, and revenue currency, period and basis remain unspecified. Downloads describe neither usage nor a first-month result.
+- The personal Instagram account has 13.1k+ followers and 10.2M+ views. Reach can overlap between projects and the account. Keep totals separate. Work uses September 2025 for his creator role. The timeline retains his July 2025 first videos.
+- Hall of Hacks has 20,000+ site visits and 200,000+ organic views. Keep these separate from the first-month user estimate, the registration range and the individual launch Reel’s historical views. No timeframe is inferred for the new figures.
+- [Projects](https://www.linkedin.com/in/matthew-chan-12546339b/details/projects/) supplies the live demos, MediaPipe, Kairo surveys and user count. Experience supplies the competitions, dates and results, including the ten-person Investify team. The [Shipaton credential](https://www.shipaton.com/verify/SH26-D6ZK-31WF-RK10) confirms participation only. The profile’s semifinal label remains unresolved and is omitted.
+- Matthew’s [November 29 Chrome post](https://www.linkedin.com/feed/update/urn:li:activity:7532827590097788928/) separates 12 hours of work from 36 hours awaiting approval. His [earlier post](https://www.linkedin.com/feed/update/urn:li:activity:7531725314155261952/) describes the expected wait. His [December 8 Academy post](https://www.linkedin.com/feed/update/urn:li:activity:7536169386970202112/) reports a feature and explicitly disclaims admission. Its 32,000+ downloads predate the current Experience total.
+- The [Android launch post](https://www.linkedin.com/feed/update/urn:li:activity:7536949743781003265/) was published December 10 in Vancouver. The 5,000+ waitlist figure is historical. There is no conversion claim. The phone price retains Matthew’s dollar sign without an inferred currency. Both [Google Play](https://play.google.com/store/apps/details?id=com.matthewchan.konvo) and the [Chrome Web Store](https://chromewebstore.google.com/detail/konvo-dms-only/idgmjfcejigebpealmimgjebhfnfjcnj) list Konvo.
+
 ## October 28 follow-up: current onboarding gallery
 
 Matthew requests refreshing the deployed gallery from his supplied current report. Version 2.5.7, build 290 contains 59 records, replacing the earlier 66-record snapshot. All current records are retained in source-array order, including saved student designs, notification examples and paywall studies. This remains a gallery of supplied design artifacts, not evidence that every variant or feature shipped. The student offer and improved-notification development status remains unchanged. The October 16–18 work dates are separate from this October 28 export.

@@ -2,6 +2,20 @@
 
 Run `npm ci`, then `npm run dev`. Open http://127.0.0.1:3000.
 
+## December 17, 2026 profile photo
+
+The navigation home link and the homepage portrait both use `photos.profile` from `content/photos.ts`. The browser tab uses the matching `app/icon.png`. Keep the introduction beside the photo in `home-intro.md` and the Konvo paragraph below it in `home-konvo.md`. Both files live in `content/stories/`.
+
+The feature link lives in `home-konvo.md`. The @12 entry contains two bullets. The individual Roblox photos remain on the timeline.
+
+## December 17, 2026 overview and LinkedIn update
+
+Current figures and education supersede the October snapshots below. Update the homepage and timeline stories, the Work label and dates in `content/portfolio.ts`, and the two project introductions together. See `docs/CLAIMS.md` for the scope of each figure. Keep the original launch stories and gallery. The Instagram creator role and Matthew’s first videos have different start dates.
+
+Use only the three featured Work entries. Keep the school link in the introduction and the short @15 and @16 lists. The latest Hall of Hacks figures and competition wording are recorded in `docs/CLAIMS.md`. For Strive and the hackathons, keep dates in the timeline column and use Matthew’s LinkedIn titles and descriptions without date suffixes. Keep Julia’s Smii credit in the photo caption.
+
+Add a dated Konvo note in `content/konvo.ts` with one paragraph and `sections: []` for updates like Chrome and Android. The browser checks cover the school and Work links, timeline order, storefronts and gallery.
+
 ## October 28 follow-up: refreshed onboarding gallery
 
 The current gallery follows the complete 59-record build-290 report, superseding earlier references to 66 screens. Preserve source order and every saved variation. Public photo records stay in `content/photos.ts`; versioned assets are under `public/images/konvo-onboarding/build-290/`. The three update previews now use `welcome`, `compare` and `paywall-video`. Keep the existing static gallery, image enlargement, no-JavaScript links and return destination. Never publish the local report or application code.
@@ -162,13 +176,13 @@ Unresolved material lives in `docs/CLAIMS.md`. Empty monthly photo spaces appear
 
 The Konvo timeline thumbnail uses `photos.konvoAppStoreTimeline`, Matthew’s supplied blue App Store listing image, with the preview label “App Store.” Preserve the complete image with `fit: 'contain'` and the existing click-to-enlarge behavior. The earlier redacted inbox remains a separate historical asset.
 
-A transparent three-phone image sits below the complete origin description, followed by the working photo, inside “Why I built Konvo.” `photos.konvoCutout` points to `public/images/konvo-phone-cutout.webp`. Its original screen pixels are retained; only the background alpha is extracted. `.case-mockups` removes the paper frame and adds a soft CSS shadow. It remains clickable to enlarge, with a direct image link without JavaScript. Keep the framed cover above the title unchanged. The editing prompt and method are in `docs/KONVO-CUTOUT.md`.
+The December 17 cover and transparent image use the same set of three product screens. Keep `photos.konvoCover` and `photos.konvoCutout` in `content/photos.ts` in sync. The Work thumbnail shares the framed cover. The transparent image appears inside “Why I built Konvo” before the working photo. It opens in a dialog, with a direct image link without JavaScript. See `docs/KONVO-CUTOUT.md` for the current method.
 
 Monthly galleries use straight 12px rounded frames, thin borders and no paper padding or shadows. Each visible preview photo keeps its original proportions at up to 340px wide. Extra photos inside the full month use the existing single/grid presentation; paired images fit inside a 4:3 area. The August gallery retains its listing-banner and screenshot-strip styles. This styling is scoped to the monthly entries; timeline thumbnails, the work list and project cover keep their established presentation. The larger photo viewer always shows the complete reviewed image.
 
 August places the expandable acceptance image directly below its preview. Its white-framed listing and four App Store panels appear inside “App Store review”; the self-hosted phone demo appears inside “Swipe feedback.” The section’s optional `appStore` record in `content/konvo.ts` supplies a `listing` photo and `screenshots` array. Panels share a row on desktop and scroll horizontally on small screens; each opens the full image. The demo remains centred at up to 280px wide. Its `video` record supplies the MP4, poster, dimensions and description. Use native controls, `playsInline` and `preload="none"`. Matthew’s permission to leave real chats visible applies only to this supplied clip. Other private artifacts still require review/redaction. The acceptance image’s original-versus-recreated provenance remains unresolved in the audit.
 
-Konvo opens with Matthew’s selected three-phone image (`public/images/konvo-product-cover.webp`) in a white photo frame above the title, without a visible caption. Keep its full frame and original proportions. The YouTube iframe loads immediately below the opening description, with a responsive 16:9 frame and rounded corners. It waits for the visitor to press play. Keep the actual YouTube player visible, rather than adding a custom click-to-load poster. The no-JavaScript YouTube link remains available.
+Konvo opens with the three-phone image in a white frame above the title. The cover links to the full-size WebP. Keep its full frame and original proportions. The YouTube iframe loads immediately below the opening description, with a responsive 16:9 frame and rounded corners. It waits for the visitor to press play. Keep the player visible and preserve the no-JavaScript YouTube link.
 
 Preserve original screenshots outside the public directory. Use cropped or redacted copies without altering evidence. The Konvo inbox copy masks the account and conversations; its caption identifies it as an earlier build. The full 2:18 video is an earlier build and mentions old pricing. The privacy-enhanced YouTube player loads eagerly; a fallback link appears without JavaScript.
 

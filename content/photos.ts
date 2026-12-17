@@ -9,9 +9,15 @@ export type PortfolioPhoto = {
   position?: string;
 };
 
+const konvoScreens = {
+  alt: 'Konvo’s demo inbox, the Instagram block screen and the five-minute unlock slider with “Call someone” selected.',
+  width: 2250, height: 1500, fit: 'contain',
+} as const;
+
 export const photos = {
-  konvoCover: { src: '/images/konvo-product-cover.webp', alt: 'Three Konvo screens showing messages, Instagram blocking and a timed unlock.', width: 900, height: 600, fit: 'contain' },
-  konvoCutout: { src: '/images/konvo-phone-cutout.webp', alt: 'Three Konvo iPhone screens: the message inbox, Instagram blocking and a timed unlock prompt.', width: 900, height: 600, fit: 'contain' },
+  profile: { src: '/images/matthew-chan.webp', alt: 'Portrait of Matthew Chan', width: 800, height: 800 },
+  konvoCover: { ...konvoScreens, src: '/images/konvo-cover-dec-2026.webp' },
+  konvoCutout: { ...konvoScreens, src: '/images/konvo-phones-dec-2026.webp' },
   instagramSelfie: { src: '/images/matthew-instagram-selfie.webp', alt: 'Matthew taking a close-up selfie, wearing round glasses and a white shirt.', width: 900, height: 1200, position: '50% 72%' },
   konvo: { src: '/images/konvo-inbox-redacted.webp', alt: 'Konvo’s earlier inbox with account and conversation details redacted.', width: 600, height: 1301, caption: 'Earlier build from my submission. Account and conversation details redacted.', fit: 'contain' },
   konvoAppStoreTimeline: { src: '/images/konvo-app-store-timeline.webp', alt: 'Konvo: DMs Only App Store listing with its blue icon and Reduce Screen Time subtitle.', width: 1092, height: 534, caption: 'Konvo on the App Store.', fit: 'contain' },
