@@ -1,1 +1,1 @@
-I love building
+applied to [The Horowitz Andreessen Academy](https://theacademysf.com/)

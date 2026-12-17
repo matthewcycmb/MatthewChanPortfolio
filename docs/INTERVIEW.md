@@ -1,8 +1,12 @@
 # Matthew Chan: retained interview notes
 
+## December 17, 2026 application and Work page
+
+Matthew replaced “I love building” at the end of @16 with a link to the Academy saying he applied. He supplied the updated Konvo title and one-line description for Work. Projects lists Coverlane with its logo and link, then Baseline by name only.
+
 ## December 17, 2026 homepage follow-up
 
-Matthew asked for “studying @ Crimson Global Academy” and “35,000+ downloads, solo.” He wants his portrait to the left of the introduction, the Academy feature above the Konvo story link, just the two bullets at @12 and “35K+ downloads, 5M+ organic views, solo.” at @16.
+Matthew asked for “studying @ Crimson Global Academy” and “35,000+ downloads, solo.” He wants his larger portrait above the introduction, the Academy feature above the Konvo story link, just the two bullets at @12 and “35K+ downloads, 5M+ organic views, solo.” at @16.
 
 ## December 17, 2026 overview and timeline follow-up
 

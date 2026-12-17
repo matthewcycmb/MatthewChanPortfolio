@@ -17,29 +17,50 @@ const timelineIds = [
 ].map((id) => 'chapter-' + id);
 const schoolURL = 'https://www.crimsonglobalacademy.school/ca';
 const profilePhoto = '/images/matthew-chan.webp';
+const hallOfHacksReel = 'https://www.instagram.com/reel/DZi9egTviPh/';
 async function checkHome(page) {
   assert.equal(await page.getByRole('link', { name: 'Crimson Global Academy' }).getAttribute('href'), schoolURL);
-  assert.equal(await page.locator('.intro-profile .photo-print').getAttribute('href'), profilePhoto);
+  const portrait = page.locator('.intro-profile .photo-print');
+  assert.equal(await portrait.getAttribute('href'), profilePhoto);
+  const frame = await portrait.boundingBox();
+  const greeting = await page.locator('.intro-copy h1').boundingBox();
+  assert.ok(frame.width >= 148 && frame.y + frame.height < greeting.y, 'The enlarged portrait sits above the greeting');
   assert.match(await page.locator('.intro-copy').innerText(), /Vancouver, Canada and studying @/);
   assert.match(await page.locator('.intro-project').innerText(), /35,000\+ downloads, solo\./);
-  assert.match(await page.getByRole('link', { name: 'The Horowitz Andreessen Academy' }).getAttribute('href'), /activity-7536169386970202112-/);
+  const academy = page.getByRole('link', { name: 'The Horowitz Andreessen Academy' });
+  assert.equal(await page.locator('.intro-project').locator(academy).getAttribute('href'), 'https://www.instagram.com/p/DgsjODxBC9y/');
+  const closing = page.locator('.age-closing');
+  assert.equal(await closing.innerText(), 'applied to The Horowitz Andreessen Academy');
+  assert.equal(await closing.locator(academy).getAttribute('href'), 'https://theacademysf.com/');
   assert.equal(await page.getByRole('link', { name: 'read the konvo story...' }).getAttribute('href'), '/work/konvo');
   assert.equal(await page.locator('#age-12 + ul li').count(), 2);
+  assert.match(await page.locator('#age-12 + ul').innerText(), /5K\+ USD/);
   assert.equal(await page.locator('[aria-labelledby="age-12"] img').count(), 0);
+  assert.equal(await page.locator('#age-15 + ul').getByRole('link', { name: 'Watch here' }).getAttribute('href'), hallOfHacksReel);
   assert.match(await page.locator('#age-16 + .age-lines').innerText(), /35K\+ downloads, 5M\+ organic views, solo\./);
   assert.doesNotMatch(await page.locator('.age-overview').innerText(), /Starter Story|z fellows/i);
 }
 async function checkTimeline(page) {
+  assert.match(await page.locator('#chapter-roblox').innerText(), /5K\+ USD/);
   assert.deepEqual(await page.locator('.timeline > li').evaluateAll((entries) => entries.map((entry) => entry.id)), timelineIds);
   assert.doesNotMatch((await page.locator('.timeline-heading h3').allTextContents()).join('\n'), /\b20\d{2}\b/);
   assert.match(await page.locator('#chapter-hackathon').innerText(), /Julia Sung/);
 }
 async function checkProjectLinks(page) {
-  assert.deepEqual(await page.locator('main a').evaluateAll((links) => links.map((link) => link.getAttribute('href'))), [
+  assert.equal(await page.locator('.work-list + section > h2').textContent(), 'Projects');
+  assert.deepEqual(await page.locator('.work-list a').evaluateAll((links) => links.map((link) => link.getAttribute('href'))), [
     '/work/konvo', '/work/hall-of-hacks', 'https://www.instagram.com/matthewasherelol/',
   ]);
-  const thumbnail = page.locator('.work-link[href="/work/konvo"] img');
-  assert.ok(decodeURIComponent(await thumbnail.getAttribute('src')).includes(konvoCover));
+  const projects = page.getByRole('region', { name: 'Projects' });
+  assert.deepEqual(await projects.locator('li').allTextContents(), ['Coverlane', 'Baseline']);
+  const coverlane = projects.getByRole('link', { name: 'Coverlane' });
+  assert.equal(await coverlane.getAttribute('href'), 'https://coverlane.app/');
+  assert.ok(decodeURIComponent(await coverlane.locator('img').getAttribute('src')).includes('/images/coverlane.webp'));
+  assert.equal(await projects.locator('li').last().locator('a, img, button').count(), 0);
+  const konvo = page.locator('.work-link[href="/work/konvo"]');
+  assert.equal(await konvo.locator('.work-title').innerText(), "Konvo: DM's Only (35K+ downloads)");
+  assert.equal(await konvo.locator('.work-description').innerText(), 'Built Instagram without Reels, currently on iPhone, Android & Chrome');
+  assert.ok(decodeURIComponent(await konvo.locator('img').getAttribute('src')).includes(konvoCover));
 }
 async function configurePage(page) {
   // Local layout checks should not depend on third-party players finishing requests.
@@ -73,7 +94,11 @@ try {
         const nav = page.getByRole('navigation', { name: 'Main navigation' });
         assert.deepEqual(await nav.locator('a').evaluateAll((anchors) => anchors.map((a) => a.getAttribute('href'))), ['/', '/work', '/timeline', 'https://www.linkedin.com/in/matthew-chan-12546339b/']);
         assert.equal(await page.locator('.home-mark').getAttribute('href'), '/');
-        assert.ok(decodeURIComponent(await page.locator('.home-mark img').getAttribute('src')).includes(profilePhoto));
+        const square = await page.locator('.home-mark > span').evaluate((mark) => {
+          const style = getComputedStyle(mark);
+          return [style.width, style.height, style.borderRadius, style.backgroundColor];
+        });
+        assert.deepEqual(square, ['20px', '20px', '0px', 'rgb(53, 109, 168)']);
         assert.equal(await nav.locator('[aria-current="page"]').count(), 1);
         assert.equal(await nav.locator('[aria-current="page"]').getAttribute('href'), route);
         assert.equal(await page.locator('.work-list > li').count(), route === '/work' ? 3 : 0);
@@ -176,7 +201,8 @@ try {
         assert.match(await page.locator('main').innerText(), /Julia handled most of the pitch/);
         assert.match(await page.locator('main').innerText(), /two weeks later for personal reasons/);
         assert.equal(await page.locator('.journal-reel iframe').getAttribute('src'), 'https://www.instagram.com/p/DZi9egTviPh/embed/');
-        assert.equal(await page.getByRole('link', { name: 'Watch on Instagram', exact: true }).getAttribute('href'), 'https://www.instagram.com/reel/DZi9egTviPh/');
+        assert.equal(await page.locator('.opening').getByRole('link', { name: 'Watch here' }).getAttribute('href'), hallOfHacksReel);
+        assert.equal(await page.getByRole('link', { name: 'Watch on Instagram', exact: true }).getAttribute('href'), hallOfHacksReel);
         assert.equal(await page.getByRole('link', { name: 'Follow-up video', exact: true }).getAttribute('href'), 'https://www.instagram.com/reel/DZoXfgOOJrI/');
         if (width === 390) {
           for (const photo of await page.locator('.journal-gallery .photo-print').all()) {

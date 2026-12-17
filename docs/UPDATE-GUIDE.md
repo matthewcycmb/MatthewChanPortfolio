@@ -4,9 +4,9 @@ Run `npm ci`, then `npm run dev`. Open http://127.0.0.1:3000.
 
 ## December 17, 2026 profile photo
 
-The navigation home link and the homepage portrait both use `photos.profile` from `content/photos.ts`. The browser tab uses the matching `app/icon.png`. Keep the introduction beside the photo in `home-intro.md` and the Konvo paragraph below it in `home-konvo.md`. Both files live in `content/stories/`.
+The navigation home link uses the original blue square. The homepage portrait uses `photos.profile` from `content/photos.ts`. The browser tab uses the matching `app/icon.png`. Keep the introduction beneath the photo in `home-intro.md` and the Konvo paragraph below it in `home-konvo.md`. Both files live in `content/stories/`.
 
-The feature link lives in `home-konvo.md`. The @12 entry contains two bullets. The individual Roblox photos remain on the timeline.
+The feature link in `home-konvo.md` opens Instagram. The application line in `overview-age-16-closing.md` links to the Academy website. The @12 entry contains two bullets. The individual Roblox photos remain on the timeline.
 
 ## December 17, 2026 overview and LinkedIn update
 

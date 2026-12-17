@@ -9,7 +9,7 @@ export default function Home() {
   return <PortfolioPage currentPage="home">
     <header className="intro">
       <div className="intro-profile">
-        <Photo photo={photos.profile} variant="thumbnail" />
+        <Photo photo={photos.profile} sizes="176px" />
         <div className="intro-copy">
           <h1>HEY, I&apos;M MATTHEW</h1>
           <Story slug={homeIntro.story} />

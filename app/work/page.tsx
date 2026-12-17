@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { work } from '@/content/portfolio';
+import { projects, work } from '@/content/portfolio';
 import { PortfolioPage } from '@/components/portfolio-page';
 import { PhotoStack } from '@/components/photo-stack';
 import { Story } from '@/components/story';
@@ -21,5 +21,19 @@ export default function Work() {
         </Link>
       </li>;
     })}</ul>
+    <section className="work-projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <ul className="project-list">{projects.map(({ name, href, logo }) => {
+        const content = <>
+          {logo && <PhotoStack photos={[logo]} />}
+          <span className="work-title">{name}</span>
+        </>;
+        return <li key={name}>
+          {href
+            ? <a className="work-link" href={href} target="_blank" rel="noreferrer">{content}</a>
+            : <div className="work-link">{content}</div>}
+        </li>;
+      })}</ul>
+    </section>
   </PortfolioPage>;
 }

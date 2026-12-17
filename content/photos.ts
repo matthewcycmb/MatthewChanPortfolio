@@ -16,6 +16,7 @@ const konvoScreens = {
 
 export const photos = {
   profile: { src: '/images/matthew-chan.webp', alt: 'Portrait of Matthew Chan', width: 800, height: 800 },
+  coverlane: { src: '/images/coverlane.webp', alt: 'Coverlane logo', width: 1024, height: 1024 },
   konvoCover: { ...konvoScreens, src: '/images/konvo-cover-dec-2026.webp' },
   konvoCutout: { ...konvoScreens, src: '/images/konvo-phones-dec-2026.webp' },
   instagramSelfie: { src: '/images/matthew-instagram-selfie.webp', alt: 'Matthew taking a close-up selfie, wearing round glasses and a white shirt.', width: 900, height: 1200, position: '50% 72%' },

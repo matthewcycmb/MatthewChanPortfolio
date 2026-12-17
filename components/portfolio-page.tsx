@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import localFont from 'next/font/local';
-import { photos } from '@/content/photos';
 import { links } from '@/content/portfolio';
 import { Footer } from '@/components/footer';
 
@@ -12,9 +10,7 @@ export function PortfolioPage({ children, currentPage }: { children: ReactNode; 
   return <div className={`home-shell ${geist.variable}`}>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="home-header">
-      <Link className="home-mark" href="/" aria-label="Matthew Chan, home">
-        <Image src={photos.profile.src} alt="" width={32} height={32} loading="eager" />
-      </Link>
+      <Link className="home-mark" href="/" aria-label="Matthew Chan, home"><span aria-hidden="true" /></Link>
       <nav aria-label="Main navigation">
         <Link href="/" aria-current={currentPage === 'home' ? 'page' : undefined}>Home</Link>
         <Link href="/work" aria-current={currentPage === 'work' ? 'page' : undefined}>Work</Link>

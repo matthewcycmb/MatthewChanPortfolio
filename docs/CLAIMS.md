@@ -2,11 +2,13 @@
 
 ## December 17, 2026 homepage follow-up
 
-The introduction links to [Matthew’s December 8 post](https://www.linkedin.com/posts/matthew-chan-12546339b_i-got-featured-by-a16z-academy-after-activity-7536169386970202112-NpiF) about the feature. The name follows [The Horowitz Andreessen Academy](https://theacademysf.com/). The download total comes from the later December update.
+Matthew supplied the [Instagram link](https://www.instagram.com/p/DgsjODxBC9y/) for the Academy feature. His [December 8 post](https://www.linkedin.com/posts/matthew-chan-12546339b_i-got-featured-by-a16z-academy-after-activity-7536169386970202112-NpiF) describes the feature. The name follows [The Horowitz Andreessen Academy](https://theacademysf.com/). The download total comes from the later December update.
+
+Matthew updated the Roblox parenthetical to “5K+ USD” on the homepage and timeline. It remains his own estimate. The earlier accounting questions remain open.
 
 ## December 17, 2026 profile photo
 
-Matthew supplied his portrait and asked to display it as the logo and beside his introduction. The homepage and navigation share the full-frame 800 × 800 WebP. The 96 × 96 browser icon uses the same photo. Both exports omit source metadata. The screenshots identifying the old logo and homepage were used only as references.
+Matthew supplied the portrait above his introduction. The homepage uses the full-frame 800 × 800 WebP. The 96 × 96 browser icon uses the same photo. Both exports omit source metadata. Matthew requested the original blue square for the navigation home link.
 
 ## December 17, 2026 overview follow-up
 
