@@ -17,6 +17,10 @@ const konvoScreens = {
 export const photos = {
   profile: { src: '/images/matthew-chan.webp', alt: 'Portrait of Matthew Chan', width: 800, height: 800 },
   coverlane: { src: '/images/coverlane.webp', alt: 'Coverlane logo', width: 1024, height: 1024 },
+  coverlaneProfile: { src: '/images/coverlane-tony-profile.webp', alt: 'Tony’s Coverlane artist profile with his popular drum covers and an Open playlist button.', width: 1170, height: 2256 },
+  coverlanePlaylist: { src: '/images/coverlane-tony-playlist.webp', alt: 'Tony’s playlist in the Coverlane app, sorted by most liked with Super Shy at the top.', width: 1170, height: 2256 },
+  coverlanePlayer: { src: '/images/coverlane-tony-player.webp', alt: 'The Coverlane app playing Tony’s drum cover of Super Shy.', width: 1170, height: 2256 },
+  coverlaneWebsite: { src: '/images/coverlane-website.webp', alt: 'Coverlane’s desktop website with a guitar cover in the web player, a search bar and a playlist sidebar.', width: 1988, height: 1296 },
   konvoCover: { ...konvoScreens, src: '/images/konvo-cover-dec-2026.webp' },
   konvoCutout: { ...konvoScreens, src: '/images/konvo-phones-dec-2026.webp' },
   instagramSelfie: { src: '/images/matthew-instagram-selfie.webp', alt: 'Matthew taking a close-up selfie, wearing round glasses and a white shirt.', width: 900, height: 1200, position: '50% 72%' },
@@ -45,6 +49,7 @@ export const photos = {
   hallOfHacksHealth: { src: '/images/hall-of-hacks-health.webp', alt: 'Hall of Hacks with the Health category selected, showing projects including The Unspillable, Plant Hopper and ARchemy.', width: 1440, height: 1000, caption: 'Filtering projects by category. September 30, 2026.' },
   hallOfHacksLogo: { src: '/images/hall-of-hacks-logo.webp', alt: 'Hall of Hacks name beside a yellow pixel crocodile logo on black.', width: 900, height: 600, caption: 'Hall of Hacks', fit: 'contain' },
   techtoHackathon: { src: '/images/techto-althra-hackathon.webp', alt: 'Group photo at the TechTO × Althra hackathon, in front of a yellow TechTO banner.', width: 1170, height: 844, caption: 'TechTO × Althra hackathon', fit: 'contain' },
+  investify: { src: '/images/investify-hku.webp', alt: 'Matthew holding a microphone alongside his team in front of the Investify presentation at HKU.', width: 1280, height: 814, fit: 'contain' },
   earlyInstagram: { src: '/images/instagram-early-account.webp', alt: 'Matthew’s early Instagram profile, showing 8 posts and 26 followers.', width: 622, height: 432, caption: 'My early Instagram account', fit: 'contain' },
 } satisfies Record<string, PortfolioPhoto>;
 

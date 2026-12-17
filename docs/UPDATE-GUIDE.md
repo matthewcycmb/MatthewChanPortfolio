@@ -2,11 +2,17 @@
 
 Run `npm ci`, then `npm run dev`. Open http://127.0.0.1:3000.
 
+## Coverlane
+
+The entire Coverlane row under Projects opens `/work/coverlane`. Edit the Work summary in `content/stories/work-coverlane.md` and the short project note in `content/stories/coverlane-note.md`. Each paragraph of the note becomes one bullet. Keep the external site and playlist links on the note.
+
+The App and Website controls switch between `coverlane.appScreens` and `coverlane.website` in `content/portfolio.ts`. Keep the app order as profile, playlist, player. Use the reviewed exports in `content/photos.ts` and check that the playlist link matches the artist.
+
 ## December 17, 2026 profile photo
 
 The navigation home link uses the original blue square. The homepage portrait uses `photos.profile` from `content/photos.ts`. The browser tab uses the matching `app/icon.png`. Keep the introduction beneath the photo in `home-intro.md` and the Konvo paragraph below it in `home-konvo.md`. Both files live in `content/stories/`.
 
-The feature link in `home-konvo.md` opens Instagram. The application line in `overview-age-16-closing.md` links to the Academy website. The @12 entry contains two bullets. The individual Roblox photos remain on the timeline.
+The feature link in `home-konvo.md` opens Instagram. The application line in `overview-age-16-closing.md` links to the Academy website. The next line links directly to `/work#projects` in the same tab. The @12 entry contains two bullets. The individual Roblox photos remain on the timeline.
 
 ## December 17, 2026 overview and LinkedIn update
 

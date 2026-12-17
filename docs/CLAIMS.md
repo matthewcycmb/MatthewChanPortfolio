@@ -1,6 +1,22 @@
 # Claims and asset audit
 
+## December 17, 2026 Coverlane
+
+Matthew reports recruiting 30+ Instagram cover artists with a combined 300K+ followers, 14K+ page visits to Coverlane as of December 17 and app review in progress on iPhone and Android. The follower count belongs to the artists. These figures and review statuses are self-reported.
+
+In his shorter Sidequest note, Matthew says he built the website, iOS and Android apps and recruited the creators solo in 20 days. His December 17 follow-up also gives that 20-day period for the page visits and $0 marketing spend. The note describes participation in The Horowitz Andreessen Academy’s competition and makes no award claim.
+
+His earlier posts describe seven hours building the first app, 16 artists with 200K+ combined followers and 122 emails by week two, then 27 artists, 200+ emails and an Apple rejection in week three. These are self-reported milestones. Do not add the weekly counts together. His targets of 50 artists, 300 emails and 10,000 users were goals. The December 17 review status is separate from the earlier rejection.
+
+Matthew supplied three iPhone screenshots of Tony’s profile, playlist and player, plus a signed-out desktop web screenshot. Reviewed WebPs omit the phone status bars, desktop window edges, artist contact line and all source metadata. Keep the originals and crop details in ignored `private/coverlane/`. The two clouds come from Coverlane’s public landing artwork. The linked playlist for @tkwngroove was accessible and included Super Shy on December 17.
+
+## December 17, 2026 Investify
+
+Matthew supplied the HKU YBP placement title and the photo of his team presenting Investify. The 1280 × 814 WebP removes the document viewer overlay at the top and strips source metadata. The photo shows the presentation. The placement remains Matthew’s account.
+
 ## December 17, 2026 homepage follow-up
+
+Matthew supplied both “#1” descriptions for Hall of Hacks and Konvo. No ranking source, comparison criteria or measurement date were supplied. Both claims remain unverified.
 
 Matthew supplied the [Instagram link](https://www.instagram.com/p/DgsjODxBC9y/) for the Academy feature. His [December 8 post](https://www.linkedin.com/posts/matthew-chan-12546339b_i-got-featured-by-a16z-academy-after-activity-7536169386970202112-NpiF) describes the feature. The name follows [The Horowitz Andreessen Academy](https://theacademysf.com/). The download total comes from the later December update.
 

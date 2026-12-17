@@ -21,16 +21,18 @@ export default function Work() {
         </Link>
       </li>;
     })}</ul>
-    <section className="work-projects" aria-labelledby="projects-heading">
+    <section id="projects" className="work-projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Projects</h2>
-      <ul className="project-list">{projects.map(({ name, href, logo }) => {
+      <ul className="project-list">{projects.map(({ name, href, logo, story, period }) => {
         const content = <>
           {logo && <PhotoStack photos={[logo]} />}
           <span className="work-title">{name}</span>
+          {period && <span className="work-date">{period}</span>}
+          {story && <div className="work-description"><Story slug={story} /></div>}
         </>;
         return <li key={name}>
           {href
-            ? <a className="work-link" href={href} target="_blank" rel="noreferrer">{content}</a>
+            ? <Link className="work-link" href={href}>{content}</Link>
             : <div className="work-link">{content}</div>}
         </li>;
       })}</ul>

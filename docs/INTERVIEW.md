@@ -1,5 +1,13 @@
 # Matthew Chan: retained interview notes
 
+## December 17, 2026 Coverlane note
+
+Matthew replaced the weekly journal with one short bulleted note about Sidequest, finding electric guitar covers again, building the website and mobile apps, recruiting creators and marketing spend. He wants the whole project entry to open this note.
+
+Matthew supplied the first three updates in his own words. The idea came to him at 12:21 pm in his dad’s Tesla. He used Codex’s /voice command, called the first version Songify and submitted it to Apple that day. By week two he had chosen the name Coverlane, decided to recruit artists first and built a way to send each artist a preview of their playlist. Week three covers the App Store rejection and his decision to pause outreach.
+
+Matthew later supplied the three app screens and one website screenshot for this note. They replace the earlier sample screens. The playlist link follows Tony, the artist in the app screenshots.
+
 ## December 17, 2026 application and Work page
 
 Matthew replaced “I love building” at the end of @16 with a link to the Academy saying he applied. He supplied the updated Konvo title and one-line description for Work. Projects lists Coverlane with its logo and link, then Baseline by name only.

@@ -11,6 +11,8 @@ export const links = {
   googlePlay: 'https://play.google.com/store/apps/details?id=com.matthewchan.konvo',
   chromeWebStore: 'https://chromewebstore.google.com/detail/konvo-dms-only/idgmjfcejigebpealmimgjebhfnfjcnj',
   konvo: 'https://konvoinstall.com',
+  coverlane: 'https://coverlane.app/',
+  coverlanePlaylist: 'https://coverlane.app/playlist/artist/tkwngroove',
   starterStory: 'https://www.starterstory.com/stories/konvoinstall-com',
   video: 'https://www.youtube.com/watch?v=aq84DJg2bcY',
   github: 'https://github.com/matthewcycmb',
@@ -56,12 +58,20 @@ export const ageOverview = [
 
 export const work = [
   { name: "Konvo: DM's Only (35K+ downloads)", period: 'Jul 2026 → now', status: 'iPhone, Android and Chrome', story: 'work-konvo', href: '/work/konvo', photos: [photos.konvoCover] },
-  { name: 'Hall of Hacks', period: 'Jun → Jul 2026', status: 'Hackathon projects', story: 'work-hall-of-hacks', href: '/work/hall-of-hacks', photos: [photos.hallOfHacksLogo] },
-  { name: '@matthewasherelol on instagram (13.1k+)', period: 'Sep 2025 → now', status: 'Videos about Konvo, my hackathon journey and my story', story: 'work-instagram', href: links.instagram, photos: [photos.instagramSelfie] },
+  { name: 'Hall of Hacks (20K+ visits)', period: 'Jun → Jul 2026', status: 'Hackathon projects', story: 'work-hall-of-hacks', href: '/work/hall-of-hacks', photos: [photos.hallOfHacksLogo] },
+  { name: '@matthewasherelol on instagram (13.1K+)', period: 'Sep 2025 → now', status: 'Videos about Konvo, my hackathon journey and my story', story: 'work-instagram', href: links.instagram, photos: [photos.instagramSelfie] },
 ];
 
+export const coverlane = {
+  name: 'Coverlane',
+  href: '/work/coverlane',
+  note: 'coverlane-note',
+  appScreens: [photos.coverlaneProfile, photos.coverlanePlaylist, photos.coverlanePlayer],
+  website: photos.coverlaneWebsite,
+};
+
 export const projects = [
-  { name: 'Coverlane', href: 'https://coverlane.app/', logo: photos.coverlane },
+  { name: coverlane.name, href: coverlane.href, period: 'Nov 2026 → Present', logo: photos.coverlane, story: 'work-coverlane' },
   { name: 'Baseline' },
 ];
 
@@ -93,7 +103,7 @@ export const timeline: TimelineEntry[] = [
   { id: 'snorx', period: 'May 2026', title: 'Top 5 - XD Hacks mini hackathon', story: 'timeline-snorx' },
   { id: 'asku', period: 'Jun 2026', title: 'Honorable Mention - UBC MET Hackathon', story: 'timeline-asku' },
   { id: 'hall-of-hacks', period: 'Jun 2026', title: 'Launched my first software product', story: 'timeline-hall-of-hacks', more: 'timeline-more-hall-of-hacks', media: [{ photo: photos.hallOfHacksLogo, label: 'Hall of Hacks' }], href: '/work/hall-of-hacks', label: 'The full Hall of Hacks story' },
-  { id: 'investify', period: 'Jul 2026', title: 'Presented Investify in Hong Kong', story: 'timeline-investify' },
+  { id: 'investify', period: 'Jul 2026', title: '2nd runner up - HKU YBP Case Competition', story: 'timeline-investify', media: [{ photo: photos.investify, label: 'Presenting Investify at HKU' }] },
   { id: 'konvo', period: 'Sep 2026', title: 'Launched my first mobile app', story: 'timeline-konvo', more: 'timeline-more-konvo', media: [{ photo: photos.konvoAppStoreTimeline, label: 'App Store' }], href: '/work/konvo', label: 'The full Konvo story' },
   { id: 'konvo-android', period: 'Dec 2026', title: 'Launched Konvo on Android', story: 'timeline-konvo-android' },
 ];

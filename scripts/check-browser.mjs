@@ -8,7 +8,7 @@ const base = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:3000';
 const testEmbeds = process.env.PORTFOLIO_TEST_EMBEDS === '1';
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
 const report = { externalPlayersTested: testEmbeds, layouts: [], reading: [], errors: [], checks: [], thirdPartyAccessibility: [] };
-const routes = ['/', '/work', '/timeline', '/work/konvo', '/work/hall-of-hacks', '/work/konvo/onboarding'];
+const routes = ['/', '/work', '/timeline', '/work/konvo', '/work/hall-of-hacks', '/work/coverlane', '/work/konvo/onboarding'];
 const konvoCover = '/images/konvo-cover-dec-2026.webp';
 const konvoPhones = '/images/konvo-phones-dec-2026.webp';
 const timelineIds = [
@@ -30,13 +30,18 @@ async function checkHome(page) {
   const academy = page.getByRole('link', { name: 'The Horowitz Andreessen Academy' });
   assert.equal(await page.locator('.intro-project').locator(academy).getAttribute('href'), 'https://www.instagram.com/p/DgsjODxBC9y/');
   const closing = page.locator('.age-closing');
-  assert.equal(await closing.innerText(), 'applied to The Horowitz Andreessen Academy');
+  assert.deepEqual(await closing.locator('p').allInnerTexts(), [
+    'applied to The Horowitz Andreessen Academy', 'building other cool side-projects',
+  ]);
+  assert.equal(await closing.getByRole('link', { name: 'side-projects' }).getAttribute('href'), '/work#projects');
   assert.equal(await closing.locator(academy).getAttribute('href'), 'https://theacademysf.com/');
   assert.equal(await page.getByRole('link', { name: 'read the konvo story...' }).getAttribute('href'), '/work/konvo');
   assert.equal(await page.locator('#age-12 + ul li').count(), 2);
   assert.match(await page.locator('#age-12 + ul').innerText(), /5K\+ USD/);
   assert.equal(await page.locator('[aria-labelledby="age-12"] img').count(), 0);
+  assert.equal(await page.locator('#age-15 + ul li:has(a[href="https://hallofhackss.com/"]) + li').innerText(), 'The #1 winning hackathon projects database');
   assert.equal(await page.locator('#age-15 + ul').getByRole('link', { name: 'Watch here' }).getAttribute('href'), hallOfHacksReel);
+  assert.match(await page.locator('#age-16 + .age-lines').innerText(), /The #1 Screen Time Control app that removes Reels from Instagram/);
   assert.match(await page.locator('#age-16 + .age-lines').innerText(), /35K\+ downloads, 5M\+ organic views, solo\./);
   assert.doesNotMatch(await page.locator('.age-overview').innerText(), /Starter Story|z fellows/i);
 }
@@ -45,6 +50,9 @@ async function checkTimeline(page) {
   assert.deepEqual(await page.locator('.timeline > li').evaluateAll((entries) => entries.map((entry) => entry.id)), timelineIds);
   assert.doesNotMatch((await page.locator('.timeline-heading h3').allTextContents()).join('\n'), /\b20\d{2}\b/);
   assert.match(await page.locator('#chapter-hackathon').innerText(), /Julia Sung/);
+  const investify = page.locator('#chapter-investify');
+  assert.equal(await investify.locator('h3').innerText(), '2nd runner up - HKU YBP Case Competition');
+  assert.equal(await investify.locator('.photo-print').getAttribute('href'), '/images/investify-hku.webp');
 }
 async function checkProjectLinks(page) {
   assert.equal(await page.locator('.work-list + section > h2').textContent(), 'Projects');
@@ -52,15 +60,57 @@ async function checkProjectLinks(page) {
     '/work/konvo', '/work/hall-of-hacks', 'https://www.instagram.com/matthewasherelol/',
   ]);
   const projects = page.getByRole('region', { name: 'Projects' });
-  assert.deepEqual(await projects.locator('li').allTextContents(), ['Coverlane', 'Baseline']);
-  const coverlane = projects.getByRole('link', { name: 'Coverlane' });
-  assert.equal(await coverlane.getAttribute('href'), 'https://coverlane.app/');
+  assert.equal(await projects.getAttribute('id'), 'projects');
+  assert.equal(await page.locator('.work-link[href="/work/hall-of-hacks"] .work-title').innerText(), 'Hall of Hacks (20K+ visits)');
+  assert.deepEqual(await projects.locator('.work-title').allTextContents(), ['Coverlane', 'Baseline']);
+  const coverlane = projects.getByRole('link', { name: /^Coverlane/ });
+  assert.equal(await coverlane.getAttribute('href'), '/work/coverlane');
+  assert.equal(await coverlane.getAttribute('target'), null);
+  assert.equal(await coverlane.locator('.work-date').innerText(), 'Nov 2026 → Present');
+  assert.equal(await projects.locator('li').first().getByRole('link').count(), 1);
+  assert.match(await coverlane.locator('.work-description').innerText(), /30\+ Instagram cover artists.*300K\+ followers.*14K\+ visits.*in review on both iPhone and Android/);
+  assert.equal(await projects.locator('li').last().innerText(), 'Baseline');
   assert.ok(decodeURIComponent(await coverlane.locator('img').getAttribute('src')).includes('/images/coverlane.webp'));
   assert.equal(await projects.locator('li').last().locator('a, img, button').count(), 0);
   const konvo = page.locator('.work-link[href="/work/konvo"]');
   assert.equal(await konvo.locator('.work-title').innerText(), "Konvo: DM's Only (35K+ downloads)");
   assert.equal(await konvo.locator('.work-description').innerText(), 'Built Instagram without Reels, currently on iPhone, Android & Chrome');
   assert.ok(decodeURIComponent(await konvo.locator('img').getAttribute('src')).includes(konvoCover));
+}
+async function checkCoverlane(page) {
+  assert.equal(await page.locator('h1').innerText(), 'Coverlane');
+  assert.equal(await page.locator('.coverlane-cover + .project-links + .coverlane-note').count(), 1);
+  const bullets = await page.locator('main ul > li').allInnerTexts();
+  assert.equal(bullets.length, 4);
+  assert.match(bullets[0], /Sidequest.*The Horowitz Andreessen Academy/);
+  assert.match(bullets[1], /electric guitar covers.*centralised platform.*So I built the solution\./);
+  assert.match(bullets[2], /website.*iOS and Android.*recruited\n30\+ creators.*300K\+ followers.*solo.*20 days/);
+  assert.match(bullets[3], /As of December 17th.*14K\+ page visits.*solo.*\$0 spent on marketing in 20 days/);
+  assert.doesNotMatch(await page.locator('main').innerText(), /Songify|Week [23]|Day 1/);
+  assert.equal(await page.getByRole('link', { name: 'coverlane.app', exact: true }).getAttribute('href'), 'https://coverlane.app/');
+  assert.equal(await page.getByRole('link', { name: 'Listen to Tony’s playlist' }).getAttribute('href'), 'https://coverlane.app/playlist/artist/tkwngroove');
+  const app = page.getByRole('radio', { name: 'App', exact: true });
+  const website = page.getByRole('radio', { name: 'Website', exact: true });
+  const previews = page.locator('.coverlane-cover .photo-print:visible');
+  assert.equal(await app.isChecked(), true);
+  assert.deepEqual(await previews.evaluateAll((links) => links.map((link) => link.getAttribute('href'))), [
+    '/images/coverlane-tony-profile.webp', '/images/coverlane-tony-playlist.webp', '/images/coverlane-tony-player.webp',
+  ]);
+  for (const preview of await previews.locator('img').all()) {
+    const ratio = await preview.evaluate(async (image) => {
+      await image.decode();
+      return image.naturalWidth / image.naturalHeight;
+    });
+    assert.ok(Math.abs(ratio - 1170 / 2256) < 0.01, 'App preview matches the current screen dimensions');
+  }
+  const frame = page.locator('.coverlane-cover');
+  const height = (await frame.boundingBox()).height;
+  await website.check();
+  assert.equal(await previews.count(), 1);
+  assert.equal(await previews.getAttribute('href'), '/images/coverlane-website.webp');
+  await previews.locator('img').evaluate((image) => image.decode());
+  assert.ok(Math.abs((await frame.boundingBox()).height - height) < 1, 'Switching previews keeps the note in place');
+  await app.check();
 }
 async function configurePage(page) {
   // Local layout checks should not depend on third-party players finishing requests.
@@ -194,6 +244,13 @@ try {
           report.checks.push('All 59 onboarding screens enlarge by keyboard, close with Escape and restore focus.');
         }
       }
+      if (route === '/work/coverlane') {
+        await checkCoverlane(page);
+        if (width === 1440 || width === 390) {
+          await page.getByRole('radio', { name: 'Website' }).check();
+          await page.screenshot({ path: `artifacts/coverlane-website-${width}.png`, fullPage: true });
+        }
+      }
       if (route === '/work/hall-of-hacks') {
         assert.equal(await page.locator('details').count(), 0);
         assert.equal(await page.locator('.journal-gallery .photo-print').count(), 2);
@@ -271,6 +328,16 @@ try {
   await reduced.keyboard.press('Escape');
   assert.equal(await portrait.evaluate((link) => link === document.activeElement), true);
   report.checks.push('The profile portrait opens by keyboard and restores focus on Escape.');
+  await reduced.getByRole('link', { name: 'side-projects' }).press('Enter');
+  await reduced.waitForURL('**/work#projects');
+  await reduced.waitForFunction(() => document.querySelector('#projects-heading')?.getBoundingClientRect().bottom <= innerHeight);
+  await reduced.goto(base + '/timeline');
+  const investify = reduced.locator('#chapter-investify .photo-print');
+  await investify.press('Enter');
+  await reduced.locator('#chapter-investify dialog[open] img').evaluate((image) => image.decode());
+  await reduced.keyboard.press('Escape');
+  assert.equal(await investify.evaluate((link) => link === document.activeElement), true);
+  report.checks.push('The homepage links to Projects and the Investify presentation opens by keyboard with reduced motion.');
   await reduced.goto(base + '/work/konvo', { waitUntil: 'domcontentloaded' });
   const reducedSummary = reduced.locator('#update-july-2026-api summary');
   await reducedSummary.focus();
@@ -284,6 +351,20 @@ try {
   await reduced.keyboard.press('Enter');
   assert.equal(await reduced.locator('.journal-reel iframe').isVisible(), true);
   report.checks.push('Hall of Hacks Reel navigation works by keyboard with reduced motion.');
+  await reduced.goto(base + '/work', { waitUntil: 'domcontentloaded' });
+  await reduced.getByRole('link', { name: /^Coverlane/ }).press('Enter');
+  await reduced.waitForURL('**/work/coverlane');
+  await checkCoverlane(reduced);
+  for (const photo of await reduced.locator('.coverlane-cover .photo-print').all()) {
+    if (!(await photo.isVisible())) await reduced.getByRole('radio', { name: 'App', exact: true }).press('ArrowRight');
+    assert.equal(await photo.isVisible(), true);
+    await photo.press('Enter');
+    await reduced.locator('dialog[open] img').evaluate((image) => image.decode());
+    assert.equal(await reduced.locator('dialog[open]').getAttribute('aria-label'), await photo.locator('img').getAttribute('alt'));
+    await reduced.keyboard.press('Escape');
+    assert.equal(await photo.evaluate((link) => link === document.activeElement), true);
+  }
+  report.checks.push('Keyboard navigation switches between App and Website, opens all four Coverlane images and restores focus with reduced motion.');
   await reduced.goto(base + '/work/konvo/onboarding', { waitUntil: 'domcontentloaded' });
   assert.equal(await reduced.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
   const galleryPhoto = reduced.getByRole('link', { name: 'Enlarge photo: Konvo onboarding: Same Instagram, no distractions.' });
@@ -296,7 +377,8 @@ try {
   await reduced.waitForFunction((element) => element === document.activeElement, await galleryPhoto.elementHandle(), { timeout: 5000 });
   report.checks.push('Onboarding enlargement works with reduced motion and has no detected axe violations while open.');
   await reducedContext.close();
-  const nojs = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  // Use instant anchor scrolling so history restoration finishes before the next click.
+  const nojs = await browser.newPage({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
   await configurePage(nojs);
   await nojs.goto(base, { waitUntil: 'domcontentloaded' });
   await checkHome(nojs);
@@ -306,13 +388,35 @@ try {
   await nojs.waitForURL(base + '/');
   assert.equal(await nojs.locator('.timeline').count(), 0);
   assert.equal(await nojs.locator('.work-list').count(), 0);
+  await nojs.getByRole('link', { name: 'side-projects' }).click();
+  await nojs.waitForURL('**/work#projects');
+  assert.ok(await nojs.locator('#projects-heading').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight));
+  await nojs.goBack();
+  await nojs.waitForURL(base + '/');
   await nojs.locator('.home-header a[href="/timeline"]').click();
   await nojs.waitForURL(base + '/timeline');
   await checkTimeline(nojs);
+  await nojs.locator('#chapter-investify .photo-print').click();
+  await nojs.waitForURL('**/images/investify-hku.webp');
+  await nojs.goBack();
+  await nojs.waitForURL(base + '/timeline');
   assert.equal(await nojs.locator('.timeline details').count(), 0);
   await nojs.locator('.home-header a[href="/work"]').click();
   await nojs.waitForURL(base + '/work');
   await checkProjectLinks(nojs);
+  await nojs.getByRole('link', { name: /^Coverlane/ }).locator('img').click();
+  await nojs.waitForURL('**/work/coverlane');
+  await checkCoverlane(nojs);
+  await nojs.locator('.coverlane-preview .photo-print').first().click();
+  await nojs.waitForURL('**/images/coverlane-tony-profile.webp');
+  await nojs.goBack();
+  await nojs.getByRole('radio', { name: 'Website' }).check();
+  await nojs.locator('.coverlane-website .photo-print').click();
+  await nojs.waitForURL('**/images/coverlane-website.webp');
+  await nojs.goBack();
+  await nojs.getByRole('link', { name: 'Back to work', exact: true }).click();
+  await nojs.waitForURL('**/work');
+  report.checks.push('The Coverlane note, App and Website previews, full-size images and return to Work are available without JavaScript.');
   await nojs.locator('.work-link[href="/work/konvo"]').click();
   await nojs.waitForURL('**/work/konvo');
   await nojs.locator('.case-product-cover a').click();
