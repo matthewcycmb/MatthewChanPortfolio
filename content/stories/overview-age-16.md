@@ -4,3 +4,5 @@ The #1 Screen Time Control app that removes Reels from Instagram\
 $0 CAC & 5 figures in revenue
 
 grew [@matthewasherelol](https://www.instagram.com/matthewasherelol/) to 13.1K+ followers & 10.2M+ views
+
+Accepted to [YC Startup School](/work#yc-startup-school) @ London '27

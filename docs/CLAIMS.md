@@ -1,5 +1,9 @@
 # Claims and asset audit
 
+## December 17, 2026 YC Startup School
+
+Matthew reported his acceptance to YC Startup School in London in 2027. His ticket names Matthew Chan, Startup School Europe, London and February 6. The year comes from Matthew’s message. The supplied ticket artwork has no barcode, booking reference or embedded contact details. This entry describes acceptance to the event only.
+
 ## December 17, 2026 Coverlane
 
 Matthew reports recruiting 30+ Instagram cover artists with a combined 300K+ followers, 14K+ page visits to Coverlane as of December 17 and app review in progress on iPhone and Android. The follower count belongs to the artists. These figures and review statuses are self-reported.

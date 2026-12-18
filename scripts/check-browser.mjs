@@ -17,6 +17,7 @@ const timelineIds = [
 ].map((id) => 'chapter-' + id);
 const schoolURL = 'https://www.crimsonglobalacademy.school/ca';
 const profilePhoto = '/images/matthew-chan.webp';
+const ycTicket = '/images/yc-startup-school-london.webp';
 const hallOfHacksReel = 'https://www.instagram.com/reel/DZi9egTviPh/';
 async function checkHome(page) {
   assert.equal(await page.getByRole('link', { name: 'Crimson Global Academy' }).getAttribute('href'), schoolURL);
@@ -43,6 +44,9 @@ async function checkHome(page) {
   assert.equal(await page.locator('#age-15 + ul').getByRole('link', { name: 'Watch here' }).getAttribute('href'), hallOfHacksReel);
   assert.match(await page.locator('#age-16 + .age-lines').innerText(), /The #1 Screen Time Control app that removes Reels from Instagram/);
   assert.match(await page.locator('#age-16 + .age-lines').innerText(), /35K\+ downloads, 5M\+ organic views, solo\./);
+  const acceptance = page.locator('#age-16 + .age-lines > p:has(a[href*="matthewasherelol"]) + p');
+  assert.equal((await acceptance.innerText()).replaceAll('\u00a0', ' '), "Accepted to YC Startup School @ London '27");
+  assert.equal(await acceptance.getByRole('link').getAttribute('href'), '/work#yc-startup-school');
   assert.doesNotMatch(await page.locator('.age-overview').innerText(), /Starter Story|z fellows/i);
 }
 async function checkTimeline(page) {
@@ -57,8 +61,13 @@ async function checkTimeline(page) {
 async function checkProjectLinks(page) {
   assert.equal(await page.locator('.work-list + section > h2').textContent(), 'Projects');
   assert.deepEqual(await page.locator('.work-list a').evaluateAll((links) => links.map((link) => link.getAttribute('href'))), [
-    '/work/konvo', '/work/hall-of-hacks', 'https://www.instagram.com/matthewasherelol/',
+    '/work/konvo', '/work/hall-of-hacks', 'https://www.instagram.com/matthewasherelol/', ycTicket,
   ]);
+  const event = page.locator('.work-list #yc-startup-school');
+  assert.equal(await event.locator('.work-title').innerText(), 'Accepted to YC Startup School');
+  assert.equal(await event.locator('.work-date').innerText(), 'London, UK · February 6, 2027');
+  assert.equal(await event.locator('.photo-stack img').getAttribute('src'), '/images/y-combinator.svg');
+  assert.ok(decodeURIComponent(await event.locator('.ticket-preview img').getAttribute('src')).includes(ycTicket));
   const projects = page.getByRole('region', { name: 'Projects' });
   assert.equal(await projects.getAttribute('id'), 'projects');
   assert.equal(await page.locator('.work-link[href="/work/hall-of-hacks"] .work-title').innerText(), 'Hall of Hacks (20K+ visits)');
@@ -151,7 +160,7 @@ try {
         assert.deepEqual(square, ['20px', '20px', '0px', 'rgb(53, 109, 168)']);
         assert.equal(await nav.locator('[aria-current="page"]').count(), 1);
         assert.equal(await nav.locator('[aria-current="page"]').getAttribute('href'), route);
-        assert.equal(await page.locator('.work-list > li').count(), route === '/work' ? 3 : 0);
+        assert.equal(await page.locator('.work-list > li').count(), route === '/work' ? 4 : 0);
         if (route === '/timeline') await checkTimeline(page);
         else assert.equal(await page.locator('.timeline > li').count(), 0);
         if (route === '/') await checkHome(page);
@@ -328,6 +337,15 @@ try {
   await reduced.keyboard.press('Escape');
   assert.equal(await portrait.evaluate((link) => link === document.activeElement), true);
   report.checks.push('The profile portrait opens by keyboard and restores focus on Escape.');
+  await reduced.getByRole('link', { name: 'YC Startup School' }).press('Enter');
+  await reduced.waitForURL('**/work#yc-startup-school');
+  const ticketLink = reduced.locator('#yc-startup-school a');
+  await ticketLink.press('Enter');
+  await reduced.locator('#yc-startup-school dialog[open] img').evaluate((image) => image.decode());
+  await reduced.keyboard.press('Escape');
+  assert.ok(await ticketLink.evaluate((link) => link === document.activeElement));
+  report.checks.push('The YC milestone opens Work and the ticket opens and closes by keyboard.');
+  await reduced.goto(base, { waitUntil: 'domcontentloaded' });
   await reduced.getByRole('link', { name: 'side-projects' }).press('Enter');
   await reduced.waitForURL('**/work#projects');
   await reduced.waitForFunction(() => document.querySelector('#projects-heading')?.getBoundingClientRect().bottom <= innerHeight);
@@ -404,6 +422,10 @@ try {
   await nojs.locator('.home-header a[href="/work"]').click();
   await nojs.waitForURL(base + '/work');
   await checkProjectLinks(nojs);
+  await nojs.locator('#yc-startup-school a').click();
+  await nojs.waitForURL(base + ycTicket);
+  await nojs.goBack();
+  await nojs.waitForURL(base + '/work');
   await nojs.getByRole('link', { name: /^Coverlane/ }).locator('img').click();
   await nojs.waitForURL('**/work/coverlane');
   await checkCoverlane(nojs);

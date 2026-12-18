@@ -60,6 +60,7 @@ export const work = [
   { name: "Konvo: DM's Only (35K+ downloads)", period: 'Jul 2026 → now', status: 'iPhone, Android and Chrome', story: 'work-konvo', href: '/work/konvo', photos: [photos.konvoCover] },
   { name: 'Hall of Hacks (20K+ visits)', period: 'Jun → Jul 2026', status: 'Hackathon projects', story: 'work-hall-of-hacks', href: '/work/hall-of-hacks', photos: [photos.hallOfHacksLogo] },
   { name: '@matthewasherelol on instagram (13.1K+)', period: 'Sep 2025 → now', status: 'Videos about Konvo, my hackathon journey and my story', story: 'work-instagram', href: links.instagram, photos: [photos.instagramSelfie] },
+  { id: 'yc-startup-school', name: 'Accepted to YC Startup School', period: 'London, UK · February 6, 2027', photos: [photos.ycLogo], ticket: photos.ycTicket },
 ];
 
 export const coverlane = {

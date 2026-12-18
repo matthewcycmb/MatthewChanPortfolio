@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { projects, work } from '@/content/portfolio';
 import { PortfolioPage } from '@/components/portfolio-page';
+import { PhotoLink } from '@/components/photo';
 import { PhotoStack } from '@/components/photo-stack';
 import { Story } from '@/components/story';
 
@@ -11,10 +13,21 @@ export default function Work() {
   return <PortfolioPage currentPage="work">
     <header className="intro"><h1>work</h1></header>
     <ul className="work-list">{work.map((project) => {
+      const stack = <PhotoStack photos={project.photos} label={project.name.toLowerCase()} />;
+      if (project.ticket) return <li key={project.name} id={project.id}>
+        <PhotoLink className="work-link work-ticket" photo={project.ticket}>
+          {stack}
+          <span className="work-title">{project.name}</span>
+          <span className="work-date">{project.period}</span>
+          <span className="ticket-preview">
+            <Image src={project.ticket.src} width={project.ticket.width} height={project.ticket.height} sizes="180px" alt="View ticket" />
+          </span>
+        </PhotoLink>
+      </li>;
       const external = project.href.startsWith('https:');
       return <li key={project.name}>
         <Link className="work-link" href={project.href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
-          <PhotoStack photos={project.photos} label={project.name.toLowerCase()} />
+          {stack}
           <span className="work-copy"><span className="work-title">{project.name}<span className="link-arrow" aria-hidden="true">↗</span></span></span>
           <span className="work-date">{project.period || project.status}</span>
           <div className="work-description"><Story slug={project.story} /></div>

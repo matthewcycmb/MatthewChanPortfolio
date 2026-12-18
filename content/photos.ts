@@ -16,6 +16,8 @@ const konvoScreens = {
 
 export const photos = {
   profile: { src: '/images/matthew-chan.webp', alt: 'Portrait of Matthew Chan', width: 800, height: 800 },
+  ycLogo: { src: '/images/y-combinator.svg', alt: 'Y Combinator logo', width: 256, height: 256 },
+  ycTicket: { src: '/images/yc-startup-school-london.webp', alt: 'Matthew Chan’s ticket to YC Startup School Europe in London, UK on February 6, 2027.', width: 1280, height: 968 },
   coverlane: { src: '/images/coverlane.webp', alt: 'Coverlane logo', width: 1024, height: 1024 },
   coverlaneProfile: { src: '/images/coverlane-tony-profile.webp', alt: 'Tony’s Coverlane artist profile with his popular drum covers and an Open playlist button.', width: 1170, height: 2256 },
   coverlanePlaylist: { src: '/images/coverlane-tony-playlist.webp', alt: 'Tony’s playlist in the Coverlane app, sorted by most liked with Super Shy at the top.', width: 1170, height: 2256 },
