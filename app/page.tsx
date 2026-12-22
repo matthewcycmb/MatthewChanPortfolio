@@ -13,7 +13,7 @@ export default function Home() {
       <div className="intro-profile">
         <Photo photo={photos.profile} sizes="176px" />
         <div className="intro-copy">
-          <h1>HEY, I&apos;M MATTHEW</h1>
+          <h1>HEY, I&apos;M MATTHEW CHAN</h1>
           <Story slug={homeIntro.story} />
         </div>
       </div>

@@ -22,6 +22,7 @@ const ycSite = 'https://www.ycombinator.com/';
 const hallOfHacksReel = 'https://www.instagram.com/reel/DZi9egTviPh/';
 const supersededClaims = /#1\b|\$0\s+CAC\b|won (?:4|four) (?:straight |consecutive )?hackathons/i;
 async function checkHome(page) {
+  assert.equal(await page.locator('h1').innerText(), "HEY, I'M MATTHEW CHAN");
   assert.equal(await page.locator('.collection-preview a').getAttribute('href'), '/pokemon');
   assert.equal(await page.getByRole('link', { name: 'Crimson Global Academy' }).getAttribute('href'), schoolURL);
   const portrait = page.locator('.intro-profile .photo-print');
@@ -96,7 +97,7 @@ async function checkProjectLinks(page) {
     '/work/konvo', 'https://www.instagram.com/matthewasherelol/', ycSite, ycTicket,
   ]);
   const instagram = page.locator('.work-list a[href="https://www.instagram.com/matthewasherelol/"]');
-  assert.equal(await instagram.locator('.work-title').innerText(), '@matthewasherelol (13.1K+ Followers, 10.1M+ views)');
+  assert.equal(await instagram.locator('.work-title').innerText(), '@matthewasherelol (13.1K+ Followers, 10.2M+ views)');
   await checkWorkIcon(instagram, '/images/instagram-logo.webp');
   const event = page.locator('.work-list #yc-startup-school');
   assert.equal(await event.locator('.work-title').innerText(), 'Accepted to YC Startup School');

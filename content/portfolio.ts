@@ -70,7 +70,7 @@ export const ageOverview = [
 
 export const work = [
   { name: "Konvo: DM's Only (35K+ downloads, 5M+ views)", period: 'Jul 2026 → now', status: 'iPhone, Android and Chrome', story: 'work-konvo', href: '/work/konvo', photos: [photos.konvoIcon] },
-  { name: '@matthewasherelol (13.1K+ Followers, 10.1M+ views)', period: 'Sep 2025 → now', status: 'Videos about Konvo, my hackathon journey and my story', story: 'work-instagram', href: links.instagram, photos: [photos.instagramLogo] },
+  { name: '@matthewasherelol (13.1K+ Followers, 10.2M+ views)', period: 'Sep 2025 → now', status: 'Videos about Konvo, my hackathon journey and my story', story: 'work-instagram', href: links.instagram, photos: [photos.instagramLogo] },
   { id: 'yc-startup-school', name: 'Accepted to YC Startup School', href: 'https://www.ycombinator.com/', period: 'London, UK · February 6, 2027', photos: [photos.ycLogo], ticket: photos.ycTicket },
 ];
 
