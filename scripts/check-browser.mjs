@@ -30,7 +30,7 @@ async function checkHome(page) {
   const frame = await portrait.boundingBox();
   const greeting = await page.locator('.intro-copy h1').boundingBox();
   assert.ok(frame.width >= 148 && frame.y + frame.height < greeting.y, 'The enlarged portrait sits above the greeting');
-  assert.match(await page.locator('.intro-copy').innerText(), /Vancouver, Canada and studying @/);
+  assert.match(await page.locator('.intro-copy').innerText(), /Vancouver, Canada and a Junior @ Crimson Global Academy/);
   assert.match(await page.locator('.intro-project').innerText(), /35,000\+ downloads, solo\./);
   const academy = page.getByRole('link', { name: 'The Horowitz Andreessen Academy' });
   const academyVideo = 'https://www.instagram.com/p/DgsjODxBC9y/';
