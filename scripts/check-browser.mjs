@@ -55,7 +55,7 @@ async function checkHome(page) {
   assert.equal(await age15.getByRole('link', { name: 'Watch here' }).getAttribute('href'), hallOfHacksReel);
   const age16 = await page.locator('#age-16 + .age-lines').innerText();
   assert.match(age16, /^Instagram Messages without the Feed, Reels and Explore pages\.$/m);
-  assert.match(age16, /hit 13K\+ Followers & 10\.2M\+ Views on @matthewasherelol/);
+  assert.match(age16, /^13K\+ Followers & 10\.2M\+ Views on @matthewasherelol$/m);
   assert.equal(await page.locator('#age-16 + .age-lines').getByRole('link', { name: '@matthewasherelol' }).getAttribute('href'), 'https://www.instagram.com/matthewasherelol/');
   assert.match(age16, /35K\+ downloads, 5M\+ organic views & 5 figures in revenue/);
   assert.match(age16, /\$0 spent on marketing\./);
