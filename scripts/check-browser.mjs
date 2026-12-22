@@ -31,6 +31,7 @@ async function checkHome(page) {
   const greeting = await page.locator('.intro-copy h1').boundingBox();
   assert.ok(frame.width >= 148 && frame.y + frame.height < greeting.y, 'The enlarged portrait sits above the greeting');
   assert.match(await page.locator('.intro-copy').innerText(), /Vancouver, Canada and in Grade 11 @ Crimson Global Academy/);
+  assert.equal(await page.locator('.intro-copy p:has(a) + p').innerText(), "i'm extremely passionate about building consumer products to solve my own problems.");
   assert.match(await page.locator('.intro-project').innerText(), /35,000\+ downloads, solo\./);
   const academy = page.getByRole('link', { name: 'The Horowitz Andreessen Academy' });
   const academyVideo = 'https://www.instagram.com/p/DgsjODxBC9y/';
