@@ -87,6 +87,9 @@ async function checkProjectLinks(page) {
   assert.deepEqual(await page.locator('.work-list a').evaluateAll((links) => links.map((link) => link.getAttribute('href'))), [
     '/work/konvo', 'https://www.instagram.com/matthewasherelol/', ycTicket,
   ]);
+  const instagramLogo = page.locator('.work-list a[href="https://www.instagram.com/matthewasherelol/"] .photo-stack img');
+  assert.ok(decodeURIComponent(await instagramLogo.getAttribute('src')).includes('/images/instagram-logo.webp'));
+  assert.ok(await instagramLogo.evaluate(img => img.clientWidth > 0 && img.clientWidth === img.clientHeight && getComputedStyle(img).objectFit === 'contain'));
   const event = page.locator('.work-list #yc-startup-school');
   assert.equal(await event.locator('.work-title').innerText(), 'Accepted to YC Startup School');
   assert.equal(await event.locator('.work-date').innerText(), 'London, UK · February 6, 2027');
@@ -95,7 +98,7 @@ async function checkProjectLinks(page) {
   const projects = page.getByRole('region', { name: 'Projects' });
   assert.equal(await projects.getAttribute('id'), 'projects');
   assert.deepEqual(await projects.locator('.work-title').allTextContents(), [
-    'Coverlane (30+ Creators, 392K+ Followers)', 'Hall of Hacks (20K+ visits)',
+    'Coverlane (30+ Creators, 392K+ Followers)', 'Hall of Hacks (20K+ visits, 250K+ organic views)',
   ]);
   const hall = projects.getByRole('link', { name: /^Hall of Hacks/ });
   assert.equal(await hall.getAttribute('href'), '/work/hall-of-hacks');
@@ -110,7 +113,7 @@ async function checkProjectLinks(page) {
   assert.match(await coverlane.locator('.work-description').innerText(), /30\+ Instagram cover artists.*392K\+ followers.*14K\+ visits.*in review on both iPhone and Android/);
   assert.ok(decodeURIComponent(await coverlane.locator('img').getAttribute('src')).includes('/images/coverlane.webp'));
   const konvo = page.locator('.work-link[href="/work/konvo"]');
-  assert.equal(await konvo.locator('.work-title').innerText(), "Konvo: DM's Only (35K+ downloads)");
+  assert.equal(await konvo.locator('.work-title').innerText(), "Konvo: DM's Only (35K+ downloads, 5M+ views)");
   assert.equal(await konvo.locator('.work-description').innerText(), 'Built Instagram without Reels, currently on iPhone, Android & Chrome');
   assert.ok(decodeURIComponent(await konvo.locator('img').getAttribute('src')).includes(konvoCover));
 }

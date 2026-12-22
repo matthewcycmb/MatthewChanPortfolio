@@ -2,12 +2,17 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { projects, work } from '@/content/portfolio';
+import type { PortfolioPhoto } from '@/content/photos';
 import { PortfolioPage } from '@/components/portfolio-page';
 import { PhotoLink } from '@/components/photo';
 import { PhotoStack } from '@/components/photo-stack';
 import { Story } from '@/components/story';
 
 export const metadata: Metadata = { title: 'Work | Matthew Chan' };
+
+function workLinkClass(photo?: PortfolioPhoto) {
+  return photo && photo.width === photo.height ? 'work-link square-logo' : 'work-link';
+}
 
 export default function Work() {
   return <PortfolioPage currentPage="work">
@@ -26,7 +31,7 @@ export default function Work() {
       </li>;
       const external = project.href.startsWith('https:');
       return <li key={project.name}>
-        <Link className="work-link" href={project.href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+        <Link className={workLinkClass(project.photos[0])} href={project.href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
           {stack}
           <span className="work-copy"><span className="work-title">{project.name}<span className="link-arrow" aria-hidden="true">↗</span></span></span>
           <span className="work-date">{project.period || project.status}</span>
@@ -37,7 +42,7 @@ export default function Work() {
     <section id="projects" className="work-projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Projects</h2>
       <ul className="project-list">{projects.map(({ name, href, logo, story, period }) => <li key={name}>
-        <Link className={logo.width === logo.height ? 'work-link square-logo' : 'work-link'} href={href}>
+        <Link className={workLinkClass(logo)} href={href}>
           <PhotoStack photos={[logo]} />
           <span className="work-title">{name}</span>
           <span className="work-date">{period}</span>

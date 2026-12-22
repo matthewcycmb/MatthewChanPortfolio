@@ -1,5 +1,9 @@
 # Claims and asset audit
 
+## December 21, 2026 Work page
+
+The Work titles use Matthew’s existing figures for Konvo downloads and views, Hall of Hacks visits and organic views. The Instagram row uses the [180-pixel Instagram icon](https://static.cdninstagram.com/rsrc.php/yw/r/icwX0xAk0pz.webp) from [Instagram](https://www.instagram.com/).
+
 ## December 21, 2026 Coverlane
 
 Matthew reports that the 30+ creators he recruited for Coverlane have 392K+ followers between them. This updates the December 17 figure for their combined audience. It does not measure Coverlane users or unique viewers.

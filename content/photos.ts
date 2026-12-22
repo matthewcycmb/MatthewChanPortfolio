@@ -25,7 +25,7 @@ export const photos = {
   coverlaneWebsite: { src: '/images/coverlane-website.webp', alt: 'Coverlane’s desktop website with a guitar cover in the web player, a search bar and a playlist sidebar.', width: 1988, height: 1296 },
   konvoCover: { ...konvoScreens, src: '/images/konvo-cover-dec-2026.webp' },
   konvoCutout: { ...konvoScreens, src: '/images/konvo-phones-dec-2026.webp' },
-  instagramSelfie: { src: '/images/matthew-instagram-selfie.webp', alt: 'Matthew taking a close-up selfie, wearing round glasses and a white shirt.', width: 900, height: 1200, position: '50% 72%' },
+  instagramLogo: { src: '/images/instagram-logo.webp', alt: 'Instagram logo', width: 180, height: 180, fit: 'contain' },
   konvo: { src: '/images/konvo-inbox-redacted.webp', alt: 'Konvo’s earlier inbox with account and conversation details redacted.', width: 600, height: 1301, caption: 'Earlier build from my submission. Account and conversation details redacted.', fit: 'contain' },
   konvoAppStoreTimeline: { src: '/images/konvo-app-store-timeline.webp', alt: 'Konvo: DMs Only App Store listing with its blue icon and Reduce Screen Time subtitle.', width: 1092, height: 534, caption: 'Konvo on the App Store.', fit: 'contain' },
   matthew: { src: '/images/matthew-wide.webp', alt: 'Matthew Chan wearing glasses and a black shirt.', width: 430, height: 485, caption: 'A photo from my Konvo submission.' },
