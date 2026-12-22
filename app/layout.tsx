@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
 const inter = localFont({ src: './fonts/inter-latin.woff2', variable: '--font-body', display: 'swap', weight: '100 900' });
@@ -14,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${inter.variable} ${fraunces.variable} ${handwriting.variable}`}><body>{children}</body></html>;
+  return <html lang="en" className={`${inter.variable} ${fraunces.variable} ${handwriting.variable}`}><body>{children}<Analytics /></body></html>;
 }
