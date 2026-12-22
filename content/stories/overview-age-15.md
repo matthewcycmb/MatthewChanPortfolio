@@ -1,8 +1,12 @@
-won 4 straight hackathons (including 1 judged by YC founders)
+1st place @ [TechTO × Althra Hackathon](/timeline#chapter-hackathon) ([YC judges](https://luma.com/techto-hackaton-web-summit-may-10-2026))
 
-built [hallofhackss.com](https://hallofhackss.com/) in 3 days
+1st place @ [Games4Change](/timeline#chapter-reef-defenders) at the University of Hong Kong
 
-The #1 winning hackathon projects database
+Top 5 @ [XD Hacks Mini Hackathon](/timeline#chapter-snorx)
+
+Honorable mention @ [University of British Columbia MET Hackathon](/timeline#chapter-asku)
+
+built [Hall of Hacks](https://hallofhackss.com/), a database of 50+ winning hackathon projects
 
 20K+ site visits & 250K+ organic views ([Watch here](https://www.instagram.com/reel/DZi9egTviPh/))
 

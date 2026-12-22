@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { links } from '@/content/portfolio';
+import { links, projectVideos } from '@/content/portfolio';
 import { photos } from '@/content/photos';
 import { Story } from '@/components/story';
 import { Footer } from '@/components/footer';
@@ -36,7 +36,7 @@ export default function Konvo() {
         </nav>
       </header>
       <div className="prose opening"><Story slug="konvo-short-intro" /></div>
-      <figure className="case-cover" id="konvo-demo"><Video href={links.video} /></figure>
+      <figure className="case-cover" id="konvo-demo"><Video {...projectVideos.konvo} /></figure>
       <section className="case-role" aria-labelledby="konvo-role-heading">
         <h2 id="konvo-role-heading">My part</h2>
         <div className="prose"><Story slug="konvo-short-role" /></div>

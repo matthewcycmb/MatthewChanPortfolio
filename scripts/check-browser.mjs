@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 await mkdir('artifacts', { recursive: true });
-const base = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:3000';
+const base = process.env.PORTFOLIO_TEST_URL || 'http://localhost:3000';
 const testEmbeds = process.env.PORTFOLIO_TEST_EMBEDS === '1';
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
 const report = { externalPlayersTested: testEmbeds, layouts: [], reading: [], errors: [], checks: [], thirdPartyAccessibility: [] };
-const routes = ['/', '/work', '/timeline', '/work/konvo', '/work/hall-of-hacks', '/work/coverlane', '/work/konvo/onboarding'];
+const routes = ['/', '/work', '/timeline', '/pokemon', '/work/konvo', '/work/hall-of-hacks', '/work/coverlane', '/work/konvo/onboarding'];
 const konvoCover = '/images/konvo-cover-dec-2026.webp';
 const konvoPhones = '/images/konvo-phones-dec-2026.webp';
 const timelineIds = [
@@ -19,7 +19,9 @@ const schoolURL = 'https://www.crimsonglobalacademy.school/ca';
 const profilePhoto = '/images/matthew-chan.webp';
 const ycTicket = '/images/yc-startup-school-london.webp';
 const hallOfHacksReel = 'https://www.instagram.com/reel/DZi9egTviPh/';
+const supersededClaims = /#1\b|\$0\s+CAC\b|won (?:4|four) (?:straight |consecutive )?hackathons/i;
 async function checkHome(page) {
+  assert.equal(await page.locator('.collection-preview a').getAttribute('href'), '/pokemon');
   assert.equal(await page.getByRole('link', { name: 'Crimson Global Academy' }).getAttribute('href'), schoolURL);
   const portrait = page.locator('.intro-profile .photo-print');
   assert.equal(await portrait.getAttribute('href'), profilePhoto);
@@ -29,31 +31,53 @@ async function checkHome(page) {
   assert.match(await page.locator('.intro-copy').innerText(), /Vancouver, Canada and studying @/);
   assert.match(await page.locator('.intro-project').innerText(), /35,000\+ downloads, solo\./);
   const academy = page.getByRole('link', { name: 'The Horowitz Andreessen Academy' });
-  assert.equal(await page.locator('.intro-project').locator(academy).getAttribute('href'), 'https://www.instagram.com/p/DgsjODxBC9y/');
-  const closing = page.locator('.age-closing');
-  assert.deepEqual(await closing.locator('p').allInnerTexts(), [
-    'applied to The Horowitz Andreessen Academy', 'building other cool side-projects',
-  ]);
-  assert.equal(await closing.getByRole('link', { name: 'side-projects' }).getAttribute('href'), '/work#projects');
-  assert.equal(await closing.locator(academy).getAttribute('href'), 'https://theacademysf.com/');
-  assert.equal(await page.getByRole('link', { name: 'read the konvo story...' }).getAttribute('href'), '/work/konvo');
+  const academyVideo = 'https://www.instagram.com/p/DgsjODxBC9y/';
+  assert.equal(await page.locator('.intro-project').locator(academy).getAttribute('href'), academyVideo);
+  assert.equal(await page.getByRole('link', { name: /read the konvo story/i }).count(), 0);
   assert.equal(await page.locator('#age-12 + ul li').count(), 2);
   assert.match(await page.locator('#age-12 + ul').innerText(), /5K\+ USD/);
   assert.equal(await page.locator('[aria-labelledby="age-12"] img').count(), 0);
-  assert.equal(await page.locator('#age-15 + ul li:has(a[href="https://hallofhackss.com/"]) + li').innerText(), 'The #1 winning hackathon projects database');
-  assert.equal(await page.locator('#age-15 + ul').getByRole('link', { name: 'Watch here' }).getAttribute('href'), hallOfHacksReel);
-  assert.match(await page.locator('#age-16 + .age-lines').innerText(), /The #1 Screen Time Control app that removes Reels from Instagram/);
-  assert.match(await page.locator('#age-16 + .age-lines').innerText(), /35K\+ downloads, 5M\+ organic views, solo\./);
+  const age15 = page.locator('#age-15 + ul');
+  const results = age15.locator('li:has(a[href^="/timeline#chapter-"])');
+  assert.deepEqual(await results.allInnerTexts(), [
+    '1st place @ TechTO × Althra Hackathon (YC judges)',
+    '1st place @ Games4Change at the University of Hong Kong',
+    'Top 5 @ XD Hacks Mini Hackathon',
+    'Honorable mention @ University of British Columbia MET Hackathon',
+  ]);
+  assert.deepEqual(await results.locator('a[href^="/timeline#"]').evaluateAll(links => links.map(a => a.hash)), [
+    '#chapter-hackathon', '#chapter-reef-defenders', '#chapter-snorx', '#chapter-asku',
+  ]);
+  assert.equal(await age15.getByRole('link', { name: 'YC judges' }).getAttribute('href'), 'https://luma.com/techto-hackaton-web-summit-may-10-2026');
+  const hallOfHacks = age15.getByRole('link', { name: 'Hall of Hacks', exact: true });
+  assert.equal(await hallOfHacks.getAttribute('href'), 'https://hallofhackss.com/');
+  assert.equal(await hallOfHacks.getAttribute('target'), '_blank');
+  assert.match(await age15.innerText(), /database of 50\+ winning hackathon projects/);
+  assert.equal(await age15.getByRole('link', { name: 'Watch here' }).getAttribute('href'), hallOfHacksReel);
+  const age16 = await page.locator('#age-16 + .age-lines').innerText();
+  assert.match(age16, /^Instagram Messages without Reels, Feed and Explore$/m);
+  assert.match(age16, /hit 13K\+ Followers & 10\.2M\+ Views on @matthewasherelol/);
+  assert.equal(await page.locator('#age-16 + .age-lines').getByRole('link', { name: '@matthewasherelol' }).getAttribute('href'), 'https://www.instagram.com/matthewasherelol/');
+  assert.match(age16, /35K\+ downloads, 5M\+ organic views & 5 figures in revenue/);
+  assert.match(age16, /\$0 spent on marketing\./);
   const acceptance = page.locator('#age-16 + .age-lines > p:has(a[href*="matthewasherelol"]) + p');
-  assert.equal((await acceptance.innerText()).replaceAll('\u00a0', ' '), "Accepted to YC Startup School @ London '27");
-  assert.equal(await acceptance.getByRole('link').getAttribute('href'), '/work#yc-startup-school');
-  assert.doesNotMatch(await page.locator('.age-overview').innerText(), /Starter Story|z fellows/i);
+  assert.equal((await acceptance.innerText()).replaceAll('\u00a0', ' '), "Accepted to YC Startup School @ London '27\nInterviewed with Cory Levy @ Z Fellows");
+  assert.equal(await acceptance.locator('br').count(), 1);
+  assert.equal(await acceptance.getByRole('link', { name: 'YC Startup School' }).getAttribute('href'), '/work#yc-startup-school');
+  assert.equal(await acceptance.getByRole('link', { name: 'Cory Levy' }).getAttribute('href'), 'https://x.com/cory');
+  assert.equal(await acceptance.getByRole('link', { name: 'Z Fellows' }).getAttribute('href'), 'https://www.zfellows.com/');
+  const closing = page.locator('p:has(a[href="/work#yc-startup-school"]) + .age-closing');
+  assert.doesNotMatch(age16, /featured by/i);
+  assert.equal(await closing.innerText(), 'Applying to The Horowitz Andreessen Academy');
+  assert.equal(await closing.locator(academy).getAttribute('href'), 'https://theacademysf.com/');
+  assert.doesNotMatch(await page.locator('.age-overview').innerText(), /Starter Story|side-projects|in 3 days/i);
 }
 async function checkTimeline(page) {
   assert.match(await page.locator('#chapter-roblox').innerText(), /5K\+ USD/);
   assert.deepEqual(await page.locator('.timeline > li').evaluateAll((entries) => entries.map((entry) => entry.id)), timelineIds);
   assert.doesNotMatch((await page.locator('.timeline-heading h3').allTextContents()).join('\n'), /\b20\d{2}\b/);
   assert.match(await page.locator('#chapter-hackathon').innerText(), /Julia Sung/);
+  assert.equal(await page.locator('#chapter-hackathon').getByRole('link', { name: 'TechTO’s recap' }).getAttribute('href'), 'https://blog.techto.org/p/500k-users-7m-raised-both-were-in-the-room');
   const investify = page.locator('#chapter-investify');
   assert.equal(await investify.locator('h3').innerText(), '2nd runner up - HKU YBP Case Competition');
   assert.equal(await investify.locator('.photo-print').getAttribute('href'), '/images/investify-hku.webp');
@@ -61,7 +85,7 @@ async function checkTimeline(page) {
 async function checkProjectLinks(page) {
   assert.equal(await page.locator('.work-list + section > h2').textContent(), 'Projects');
   assert.deepEqual(await page.locator('.work-list a').evaluateAll((links) => links.map((link) => link.getAttribute('href'))), [
-    '/work/konvo', '/work/hall-of-hacks', 'https://www.instagram.com/matthewasherelol/', ycTicket,
+    '/work/konvo', 'https://www.instagram.com/matthewasherelol/', ycTicket,
   ]);
   const event = page.locator('.work-list #yc-startup-school');
   assert.equal(await event.locator('.work-title').innerText(), 'Accepted to YC Startup School');
@@ -70,17 +94,21 @@ async function checkProjectLinks(page) {
   assert.ok(decodeURIComponent(await event.locator('.ticket-preview img').getAttribute('src')).includes(ycTicket));
   const projects = page.getByRole('region', { name: 'Projects' });
   assert.equal(await projects.getAttribute('id'), 'projects');
-  assert.equal(await page.locator('.work-link[href="/work/hall-of-hacks"] .work-title').innerText(), 'Hall of Hacks (20K+ visits)');
-  assert.deepEqual(await projects.locator('.work-title').allTextContents(), ['Coverlane', 'Baseline']);
+  assert.deepEqual(await projects.locator('.work-title').allTextContents(), [
+    'Coverlane (30+ Creators, 392K+ Followers)', 'Hall of Hacks (20K+ visits)',
+  ]);
+  const hall = projects.getByRole('link', { name: /^Hall of Hacks/ });
+  assert.equal(await hall.getAttribute('href'), '/work/hall-of-hacks');
+  assert.equal(await hall.locator('.work-date').innerText(), 'Jun → Jul 2026');
+  assert.match(await hall.locator('.work-description').innerText(), /50\+ winning projects.*20,000\+ visits/);
+  assert.ok(decodeURIComponent(await hall.locator('img').getAttribute('src')).includes('/images/hall-of-hacks-logo.webp'));
   const coverlane = projects.getByRole('link', { name: /^Coverlane/ });
   assert.equal(await coverlane.getAttribute('href'), '/work/coverlane');
   assert.equal(await coverlane.getAttribute('target'), null);
   assert.equal(await coverlane.locator('.work-date').innerText(), 'Nov 2026 → Present');
   assert.equal(await projects.locator('li').first().getByRole('link').count(), 1);
-  assert.match(await coverlane.locator('.work-description').innerText(), /30\+ Instagram cover artists.*300K\+ followers.*14K\+ visits.*in review on both iPhone and Android/);
-  assert.equal(await projects.locator('li').last().innerText(), 'Baseline');
+  assert.match(await coverlane.locator('.work-description').innerText(), /30\+ Instagram cover artists.*392K\+ followers.*14K\+ visits.*in review on both iPhone and Android/);
   assert.ok(decodeURIComponent(await coverlane.locator('img').getAttribute('src')).includes('/images/coverlane.webp'));
-  assert.equal(await projects.locator('li').last().locator('a, img, button').count(), 0);
   const konvo = page.locator('.work-link[href="/work/konvo"]');
   assert.equal(await konvo.locator('.work-title').innerText(), "Konvo: DM's Only (35K+ downloads)");
   assert.equal(await konvo.locator('.work-description').innerText(), 'Built Instagram without Reels, currently on iPhone, Android & Chrome');
@@ -88,16 +116,25 @@ async function checkProjectLinks(page) {
 }
 async function checkCoverlane(page) {
   assert.equal(await page.locator('h1').innerText(), 'Coverlane');
-  assert.equal(await page.locator('.coverlane-cover + .project-links + .coverlane-note').count(), 1);
+  assert.equal(await page.locator('.coverlane-cover + .project-links + #coverlane-video + .coverlane-note').count(), 1);
   const bullets = await page.locator('main ul > li').allInnerTexts();
   assert.equal(bullets.length, 4);
   assert.match(bullets[0], /Sidequest.*The Horowitz Andreessen Academy/);
   assert.match(bullets[1], /electric guitar covers.*centralised platform.*So I built the solution\./);
-  assert.match(bullets[2], /website.*iOS and Android.*recruited\n30\+ creators.*300K\+ followers.*solo.*20 days/);
+  assert.match(bullets[2], /website.*iOS and Android.*recruited\n30\+ creators.*392K\+ followers.*solo.*20 days/);
   assert.match(bullets[3], /As of December 17th.*14K\+ page visits.*solo.*\$0 spent on marketing in 20 days/);
   assert.doesNotMatch(await page.locator('main').innerText(), /Songify|Week [23]|Day 1/);
   assert.equal(await page.getByRole('link', { name: 'coverlane.app', exact: true }).getAttribute('href'), 'https://coverlane.app/');
   assert.equal(await page.getByRole('link', { name: 'Listen to Tony’s playlist' }).getAttribute('href'), 'https://coverlane.app/playlist/artist/tkwngroove');
+  assert.equal(await page.getByRole('link', { name: 'Video', exact: true }).getAttribute('href'), '#coverlane-video');
+  const player = page.locator('#coverlane-video .demo');
+  const video = player.locator('iframe');
+  assert.equal(await video.getAttribute('src'), 'https://www.youtube-nocookie.com/embed/uVlyv4DnY5w?rel=0');
+  assert.match(await video.getAttribute('title'), /Coverlane/);
+  assert.ok(await video.isVisible());
+  const frameSize = await video.boundingBox();
+  assert.ok(Math.abs(frameSize.width / frameSize.height - 16 / 9) < .01);
+  assert.ok(await player.evaluate(el => parseFloat(getComputedStyle(el).borderRadius) > 0));
   const app = page.getByRole('radio', { name: 'App', exact: true });
   const website = page.getByRole('radio', { name: 'Website', exact: true });
   const previews = page.locator('.coverlane-cover .photo-print:visible');
@@ -147,11 +184,12 @@ try {
       const anchors = await page.locator('a[href^="#"]').evaluateAll((links) => links.map((link) => link.getAttribute('href')).filter((href) => !document.getElementById(href.slice(1))));
       assert.deepEqual(anchors, []);
       assert.equal(await page.locator('h1').count(), 1);
+      assert.doesNotMatch(await page.locator('main').innerText(), supersededClaims);
       assert.equal(await page.locator('a[href^="file:"]').count(), 0);
       assert.equal(await page.locator('link[rel="icon"]').evaluate((icon) => new URL(icon.href).pathname), '/icon.png');
-      if (['/', '/work', '/timeline'].includes(route)) {
+      if (['/', '/work', '/timeline', '/pokemon'].includes(route)) {
         const nav = page.getByRole('navigation', { name: 'Main navigation' });
-        assert.deepEqual(await nav.locator('a').evaluateAll((anchors) => anchors.map((a) => a.getAttribute('href'))), ['/', '/work', '/timeline', 'https://www.linkedin.com/in/matthew-chan-12546339b/']);
+        assert.deepEqual(await nav.locator('a').evaluateAll((anchors) => anchors.map((a) => a.getAttribute('href'))), ['/', '/work', '/timeline', '/pokemon', 'https://www.linkedin.com/in/matthew-chan-12546339b/']);
         assert.equal(await page.locator('.home-mark').getAttribute('href'), '/');
         const square = await page.locator('.home-mark > span').evaluate((mark) => {
           const style = getComputedStyle(mark);
@@ -160,7 +198,7 @@ try {
         assert.deepEqual(square, ['20px', '20px', '0px', 'rgb(53, 109, 168)']);
         assert.equal(await nav.locator('[aria-current="page"]').count(), 1);
         assert.equal(await nav.locator('[aria-current="page"]').getAttribute('href'), route);
-        assert.equal(await page.locator('.work-list > li').count(), route === '/work' ? 4 : 0);
+        assert.equal(await page.locator('.work-list > li').count(), route === '/work' ? 3 : 0);
         if (route === '/timeline') await checkTimeline(page);
         else assert.equal(await page.locator('.timeline > li').count(), 0);
         if (route === '/') await checkHome(page);
@@ -173,7 +211,7 @@ try {
       const audit = await auditor.analyze();
       // Keep external players' internal findings visible, separate from markup we control.
       const findings = audit.violations.map(({ id, impact, nodes }) => ({ id, impact, elements: nodes.map((n) => n.target) }));
-      const isExternalPlayer = (target) => ['/work/konvo', '/work/hall-of-hacks'].includes(route) && target.length > 1 && target[0] === 'iframe';
+      const isExternalPlayer = (target) => ['/work/konvo', '/work/hall-of-hacks', '/work/coverlane'].includes(route) && target.length > 1 && target[0] === 'iframe';
       const accessibility = findings.map((finding) => ({ ...finding, elements: finding.elements.filter((target) => !isExternalPlayer(target)) })).filter((finding) => finding.elements.length);
       const thirdParty = findings.map((finding) => ({ ...finding, elements: finding.elements.filter(isExternalPlayer) })).filter((finding) => finding.elements.length);
       if (thirdParty.length) report.thirdPartyAccessibility.push({ route, width, findings: thirdParty });
@@ -233,6 +271,36 @@ try {
           assert.equal(await summary.evaluate((element) => element === document.activeElement), true);
         }
         report.reading.push({ width, visibleWords, monthlyDisclosures: 'The launch fix, marketing, onboarding and customer requests each use one paragraph without topic disclosures. Keyboard opens and closes all four July/August sections; expanded content fits.' });
+      }
+      if (route === '/pokemon') {
+        const cards = page.getByRole('list', { name: 'Pokémon cards' });
+        assert.equal(await cards.getByRole('link').count(), 28);
+        const rowSizes = await cards.locator('li').evaluateAll(items =>
+          Object.values(Object.groupBy(items, item => item.offsetTop)).map(row => row.length));
+        assert.deepEqual(rowSizes, [4, 4, 4, 4, 4, 4, 4]);
+        const firstRow = await cards.locator('img').evaluateAll(images => images.slice(0, 4).map(img => img.alt));
+        assert.deepEqual(firstRow, ['Sylveon ex', 'Espeon ex', 'Terapagos ex', 'Dedenne ex']);
+        await page.getByRole('button', { name: 'Terastal / Rainbow', exact: true }).click();
+        assert.deepEqual(await cards.locator('img').evaluateAll(images => images.map(img => img.alt)), firstRow);
+        await page.getByRole('button', { name: 'Gold', exact: true }).click();
+        assert.equal(await cards.getByRole('link').count(), 4);
+        const ball = cards.getByRole('link', { name: /Ultra Ball, Traditional Chinese, 126\/100/ });
+        await ball.press('Enter');
+        const viewer = page.getByRole('dialog', { name: 'Card details' });
+        await viewer.waitFor();
+        assert.match(await viewer.innerText(), /Star Birth/);
+        assert.equal(await viewer.locator('figcaption a').getAttribute('href'), 'https://tcgc2c.com/cards/zh-tw-S9-126');
+        await page.keyboard.press('ArrowRight');
+        assert.equal(await viewer.locator('h2').innerText(), 'Ninetales');
+        await page.keyboard.press('ArrowLeft');
+        await settleImages(page);
+        await page.screenshot({ path: `artifacts/pokemon-viewer-${width}.png`, animations: 'disabled' });
+        assert.equal(await viewer.evaluate(el => el.scrollWidth > el.clientWidth), false);
+        await page.keyboard.press('Escape');
+        await viewer.waitFor({ state: 'detached' });
+        assert.equal(await ball.evaluate(el => el === document.activeElement), true);
+        await page.getByRole('button', { name: 'All colors' }).click();
+        assert.equal(await cards.getByRole('link').count(), 28);
       }
       if (route === '/work/konvo/onboarding') {
         const screens = page.getByRole('list', { name: 'Onboarding screens and variations' });
@@ -346,16 +414,18 @@ try {
   assert.ok(await ticketLink.evaluate((link) => link === document.activeElement));
   report.checks.push('The YC milestone opens Work and the ticket opens and closes by keyboard.');
   await reduced.goto(base, { waitUntil: 'domcontentloaded' });
-  await reduced.getByRole('link', { name: 'side-projects' }).press('Enter');
-  await reduced.waitForURL('**/work#projects');
-  await reduced.waitForFunction(() => document.querySelector('#projects-heading')?.getBoundingClientRect().bottom <= innerHeight);
-  await reduced.goto(base + '/timeline');
+  await reduced.getByRole('link', { name: 'TechTO × Althra Hackathon' }).press('Enter');
+  await reduced.waitForURL('**/timeline#chapter-hackathon');
+  await reduced.waitForFunction(() => {
+    const heading = document.querySelector('#chapter-hackathon h3')?.getBoundingClientRect();
+    return heading && heading.top >= 0 && heading.bottom <= innerHeight;
+  });
   const investify = reduced.locator('#chapter-investify .photo-print');
   await investify.press('Enter');
   await reduced.locator('#chapter-investify dialog[open] img').evaluate((image) => image.decode());
   await reduced.keyboard.press('Escape');
   assert.equal(await investify.evaluate((link) => link === document.activeElement), true);
-  report.checks.push('The homepage links to Projects and the Investify presentation opens by keyboard with reduced motion.');
+  report.checks.push('The TechTO result and Investify presentation open by keyboard with reduced motion.');
   await reduced.goto(base + '/work/konvo', { waitUntil: 'domcontentloaded' });
   const reducedSummary = reduced.locator('#update-july-2026-api summary');
   await reducedSummary.focus();
@@ -394,21 +464,30 @@ try {
   await reduced.keyboard.press('Escape');
   await reduced.waitForFunction((element) => element === document.activeElement, await galleryPhoto.elementHandle(), { timeout: 5000 });
   report.checks.push('Onboarding enlargement works with reduced motion and has no detected axe violations while open.');
+  await reduced.goto(base + '/pokemon');
+  await reduced.getByRole('link', { name: /^Sylveon ex, Japanese, 212\/187/ }).click();
+  assert.equal(await reduced.locator('dialog[open]').evaluate(el => el.getAnimations({ subtree: true }).length), 0);
   await reducedContext.close();
   // Use instant anchor scrolling so history restoration finishes before the next click.
   const nojs = await browser.newPage({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
   await configurePage(nojs);
   await nojs.goto(base, { waitUntil: 'domcontentloaded' });
   await checkHome(nojs);
+  await nojs.locator('.collection-preview a').click();
+  await nojs.waitForURL('**/pokemon');
+  assert.equal(await nojs.locator('main li p:visible').count(), 28);
+  await nojs.getByRole('link', { name: /^Sylveon ex,/ }).click();
+  await nojs.waitForURL('**/sylveon-ex.webp');
+  await nojs.goto(base, { waitUntil: 'domcontentloaded' });
   await nojs.locator('.intro-profile .photo-print').click();
   await nojs.waitForURL(base + profilePhoto);
   await nojs.goBack();
   await nojs.waitForURL(base + '/');
   assert.equal(await nojs.locator('.timeline').count(), 0);
   assert.equal(await nojs.locator('.work-list').count(), 0);
-  await nojs.getByRole('link', { name: 'side-projects' }).click();
-  await nojs.waitForURL('**/work#projects');
-  assert.ok(await nojs.locator('#projects-heading').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight));
+  await nojs.getByRole('link', { name: 'TechTO × Althra Hackathon' }).click();
+  await nojs.waitForURL('**/timeline#chapter-hackathon');
+  assert.ok(await nojs.locator('#chapter-hackathon h3').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight));
   await nojs.goBack();
   await nojs.waitForURL(base + '/');
   await nojs.locator('.home-header a[href="/timeline"]').click();
@@ -429,6 +508,7 @@ try {
   await nojs.getByRole('link', { name: /^Coverlane/ }).locator('img').click();
   await nojs.waitForURL('**/work/coverlane');
   await checkCoverlane(nojs);
+  assert.equal(await nojs.getByRole('link', { name: 'Watch the Coverlane video on YouTube' }).getAttribute('href'), 'https://www.youtube.com/watch?v=uVlyv4DnY5w');
   await nojs.locator('.coverlane-preview .photo-print').first().click();
   await nojs.waitForURL('**/images/coverlane-tony-profile.webp');
   await nojs.goBack();

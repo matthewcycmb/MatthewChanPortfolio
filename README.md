@@ -1,13 +1,13 @@
 # Matthew Chan's portfolio
 
-A compact personal portfolio: the homepage has an introduction and age overview, `/work` lists Konvo, Hall of Hacks and Instagram, and `/timeline` holds the complete timeline. All three pages share the top navigation. Konvo has a separate case study, and Hall of Hacks has a one-page journal with database screenshots and the launch Reel. Content is editable in plain files.
+The homepage has an introduction, age overview and a preview of the Pokemon Collection at `/pokemon`. The shared navigation also links to `/work` and `/timeline`. Konvo has a separate case study, and Hall of Hacks has a one-page journal with database screenshots and the launch Reel. Content is editable in plain files.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Preview: http://127.0.0.1:3000
+[Preview the portfolio locally](http://localhost:3000)
 
 Start with [the update guide](docs/UPDATE-GUIDE.md). Matthew's answers are retained in [the interview record](docs/INTERVIEW.md), and publication boundaries in [the claims audit](docs/CLAIMS.md).
 

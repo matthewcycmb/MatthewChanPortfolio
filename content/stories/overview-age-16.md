@@ -1,8 +1,9 @@
-built & launched [Konvo](https://konvoinstall.com) on iPhone, Chrome and Android\
-The #1 Screen Time Control app that removes Reels from Instagram\
-35K+ downloads, 5M+ organic views, solo.\
-$0 CAC & 5 figures in revenue
+built & launched [Konvo](https://konvoinstall.com) solo on iPhone, Chrome and Android\
+Instagram Messages without Reels, Feed and Explore\
+35K+ downloads, 5M+ organic views & 5 figures in revenue\
+$0 spent on marketing.
 
-grew [@matthewasherelol](https://www.instagram.com/matthewasherelol/) to 13.1K+ followers & 10.2M+ views
+hit 13K+ Followers & 10.2M+ Views on [@matthewasherelol](https://www.instagram.com/matthewasherelol/)
 
-Accepted to [YC Startup School](/work#yc-startup-school) @ London '27
+Accepted to [YC Startup School](/work#yc-startup-school) @ London '27\
+Interviewed with [Cory Levy](https://x.com/cory) @ [Z Fellows](https://www.zfellows.com/)

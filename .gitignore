@@ -7,5 +7,6 @@ out/
 *.tsbuildinfo
 private/
 artifacts/
+public/images/pokemon/scans/
 :memory:.ses
 

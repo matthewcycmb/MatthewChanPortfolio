@@ -1,4 +1,4 @@
-Hall of Hacks was the first software product I actually built and launched to the public. I’d already won four hackathons in a row, so I kinda wanted to use that experience and try launching something of my own.
+After competing in hackathons, I wanted to try launching something of my own. Hall of Hacks was the first software product I built and launched publicly.
 
 It all started on a walk home from Lougheed Mall. I was thinking about ideas and told my mom, “What if I made a database of winning hackathon projects so people could look through it and get inspired by what wins?”
 

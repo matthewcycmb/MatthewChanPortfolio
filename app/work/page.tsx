@@ -36,19 +36,14 @@ export default function Work() {
     })}</ul>
     <section id="projects" className="work-projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Projects</h2>
-      <ul className="project-list">{projects.map(({ name, href, logo, story, period }) => {
-        const content = <>
-          {logo && <PhotoStack photos={[logo]} />}
+      <ul className="project-list">{projects.map(({ name, href, logo, story, period }) => <li key={name}>
+        <Link className={logo.width === logo.height ? 'work-link square-logo' : 'work-link'} href={href}>
+          <PhotoStack photos={[logo]} />
           <span className="work-title">{name}</span>
-          {period && <span className="work-date">{period}</span>}
-          {story && <div className="work-description"><Story slug={story} /></div>}
-        </>;
-        return <li key={name}>
-          {href
-            ? <Link className="work-link" href={href}>{content}</Link>
-            : <div className="work-link">{content}</div>}
-        </li>;
-      })}</ul>
+          <span className="work-date">{period}</span>
+          <div className="work-description"><Story slug={story} /></div>
+        </Link>
+      </li>)}</ul>
     </section>
   </PortfolioPage>;
 }

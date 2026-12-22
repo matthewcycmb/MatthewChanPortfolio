@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { coverlane, links } from '@/content/portfolio';
+import { coverlane, links, projectVideos } from '@/content/portfolio';
 import { Footer } from '@/components/footer';
 import { Photo } from '@/components/photo';
 import { Story } from '@/components/story';
+import { Video } from '@/components/video';
 
 export const metadata: Metadata = {
   title: 'Coverlane | Matthew Chan',
@@ -38,8 +39,10 @@ export default function Coverlane() {
       </div>
       <nav className="project-links" aria-label="Coverlane links">
         <a href={links.coverlane} target="_blank" rel="noreferrer">coverlane.app</a>
+        <a href="#coverlane-video">Video</a>
         <a href={links.coverlanePlaylist} target="_blank" rel="noreferrer">Listen to Tony’s playlist</a>
       </nav>
+      <figure className="case-cover" id="coverlane-video"><Video {...projectVideos.coverlane} /></figure>
       <ul className="coverlane-note"><Story slug={coverlane.note} as="li" /></ul>
     </main>
     <Footer />

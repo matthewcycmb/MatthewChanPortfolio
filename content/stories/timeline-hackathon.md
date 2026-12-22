@@ -1,1 +1,1 @@
-Built Smii, a voice-AI video journaling app, with one teammate in 7 hours.
+Julia Sung and I came up with Smii, a voice-AI video journal. I built it in 7 hours and helped with the pitch. Julia led the pitch. [TechTO’s recap](https://blog.techto.org/p/500k-users-7m-raised-both-were-in-the-room)

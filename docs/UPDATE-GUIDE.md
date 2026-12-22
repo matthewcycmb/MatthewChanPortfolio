@@ -1,8 +1,10 @@
 # Updating Matthew’s portfolio
 
-Run `npm ci`, then `npm run dev`. Open http://127.0.0.1:3000.
+Run `npm ci`, then `npm run dev`. Open http://localhost:3000 to preview the site and YouTube players.
 
 ## Coverlane
+
+The Projects section lists Coverlane first and Hall of Hacks second. The Coverlane YouTube player sits directly below the project links and above the note. Coverlane and Konvo share `components/video.tsx`. Set each video ID, title and fallback label in `projectVideos` in `content/portfolio.ts`.
 
 The entire Coverlane row under Projects opens `/work/coverlane`. Edit the Work summary in `content/stories/work-coverlane.md` and the short project note in `content/stories/coverlane-note.md`. Each paragraph of the note becomes one bullet. Keep the external site and playlist links on the note.
 
@@ -12,7 +14,7 @@ The App and Website controls switch between `coverlane.appScreens` and `coverlan
 
 The navigation home link uses the original blue square. The homepage portrait uses `photos.profile` from `content/photos.ts`. The browser tab uses the matching `app/icon.png`. Keep the introduction beneath the photo in `home-intro.md` and the Konvo paragraph below it in `home-konvo.md`. Both files live in `content/stories/`.
 
-The feature link in `home-konvo.md` opens Instagram. The application line in `overview-age-16-closing.md` links to the Academy website. The next line links directly to `/work#projects` in the same tab. The @12 entry contains two bullets. The individual Roblox photos remain on the timeline.
+In `overview-age-16.md`, keep YC Startup School and the Z Fellows interview on consecutive lines. The “Applying to” line in `overview-age-16-closing.md` links to the Academy website. The Instagram feature stays in `home-konvo.md`. The @12 entry contains two bullets. The individual Roblox photos remain on the timeline.
 
 ## December 17, 2026 overview and LinkedIn update
 
@@ -233,3 +235,9 @@ Do not add this example path until the image exists. You can also give Codex the
 Clicking a photo opens a larger view. Escape or the close button dismisses it and restores focus. Without JavaScript, the photo link opens the reviewed image directly. The native dialog contains only the same public-safe image, never the private original.
 
 Empty monthly image slots appear only in development. Add a real photo record to replace them. Keep the Konvo overview brief; its longer source stories remain as editorial reference. Font files are now served locally, with their licenses alongside them.
+
+## Pokemon Collection
+
+Edit the list in `content/pokemon.ts`. Match the language, artwork, set code and collector number to each card. Group extra copies of one printing under `copies`. Keep prices in ungraded USD per card and update the date when refreshing the estimates. The homepage uses the seven IDs in `collection.preview`.
+
+Store a reviewed, upright card-only WebP in `public/images/pokemon/` using the card ID as its filename. Add the corresponding scan URLs to `scripts/pokemon-sources.mjs`. Both `npm run dev` and `npm run build` run the importer. It compares the artwork with the local photo and caches the largest matching scan in the ignored `public/images/pokemon/scans/` directory. If no scan matches or a site is offline, the photo remains available. Remove a cached scan before rebuilding to refresh that image.

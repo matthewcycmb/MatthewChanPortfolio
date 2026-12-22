@@ -1,5 +1,31 @@
 # Claims and asset audit
 
+## December 21, 2026 Coverlane
+
+Matthew reports that the 30+ creators he recruited for Coverlane have 392K+ followers between them. This updates the December 17 figure for their combined audience. It does not measure Coverlane users or unique viewers.
+
+## December 21, 2026 homepage follow-up
+
+Matthew supplied “$0 spent on marketing.” for Konvo. This broader statement is self-reported. The earlier campaign notes cover paid advertising on launch Reels only. His interview with Cory at Z Fellows is also self-reported and gives no selection outcome. “YC judges” links to the event panel and refers to founders of YC-backed companies. The event listing does not establish official roles at Y Combinator.
+
+## December 21, 2026 portfolio corrections
+
+Matthew’s four individual results supersede the earlier streak wording. He reports first at TechTO × Althra and Games4Change at the University of Hong Kong, Top 5 at XD Hacks Mini and an honorable mention at UBC MET. Use Top 5 for XD Hacks throughout. [TechTO’s recap](https://blog.techto.org/p/500k-users-7m-raised-both-were-in-the-room) documents the shared Smii win. The [event page](https://luma.com/techto-hackaton-web-summit-may-10-2026) lists founders of YC-backed companies among the judges. The other three results remain Matthew’s account.
+
+Use product descriptions for Konvo and Hall of Hacks. Neither has supporting evidence for a #1 ranking. Matthew’s September marketing reflection reports $0 in paid advertising for Konvo’s launch Reels. The scope of that figure is the campaign. Overall acquisition cost remains unknown.
+
+## December 21, 2026 Pokemon Collection
+
+Matthew added the Japanese full-art Sylveon ex and requested that it appear first. The [official Pokémon card listing](https://www.pokemon-card.com/card-search/details.php/card/47133/regu/all) supplies the SV8a 212/187 artwork. [PriceCharting](https://www.pricecharting.com/game/pokemon-japanese-terastal-festival/sylveon-ex-212) listed its ungraded value at US$91.83 on December 21. The other estimates are from December 20.
+
+Matthew removed Tapu Lele-GX, Stufful, Litleo, Tauros, Crobat, Magmortar and Skarmory-EX from the gallery. The current selection shows 31 cards across 28 printings, including the original Espeon ex and both Sylveon VMAX copies.
+
+## December 20, 2026 Pokemon Collection
+
+The ten supplied binder photos show 37 cards across 34 printings. Three copies of Arven’s Greedent and two copies of Sylveon VMAX share their respective entries. The cropped, perspective-corrected images in `public/images/pokemon/` omit surrounding notes and camera metadata. Rayquaza-EX has glare across its number. The artwork, illustrator and attacks match [XY73](https://limitlesstcg.com/cards/XYP/73).
+
+The estimates in `content/pokemon.ts` use ungraded USD prices per copy, checked December 20. Each entry links to its source. PriceCharting covers 33 printings, including the [Korean Ninja Spinner set](https://www.pricecharting.com/console/pokemon-korean-ninja-spinner) and [Chinese CSV10C set](https://www.pricecharting.com/console/pokemon-chinese-csv10c). The Traditional Chinese Ultra Ball uses [TCG C2C’s raw sale average](https://tcgc2c.com/cards/zh-tw-S9-126) of NT$2,566 on December 11, converted at [33.06 TWD per USD](https://fred.stlouisfed.org/series/DEXTAUS) for that date. Physical condition and authenticity have not been assessed.
+
 ## December 17, 2026 YC Startup School
 
 Matthew reported his acceptance to YC Startup School in London in 2027. His ticket names Matthew Chan, Startup School Europe, London and February 6. The year comes from Matthew’s message. The supplied ticket artwork has no barcode, booking reference or embedded contact details. This entry describes acceptance to the event only.
@@ -46,7 +72,7 @@ Only the reviewed, metadata-free compositions are public. The older three-phone 
 
 These are Matthew’s public accounts as of December 17. They update the current summaries only. No independent verification flags changed. Earlier measurement questions remain open.
 
-- [Experience](https://www.linkedin.com/in/matthew-chan-12546339b/details/experience/) lists 35,000+ cumulative Konvo downloads, 5M+ organic views, $0 CAC and five figures in revenue. Keep the stated CAC wording. Its calculation, the view window and platforms, and revenue currency, period and basis remain unspecified. Downloads describe neither usage nor a first-month result.
+- [Experience](https://www.linkedin.com/in/matthew-chan-12546339b/details/experience/) lists 35,000+ cumulative Konvo downloads, 5M+ organic views, $0 CAC and five figures in revenue. The December 21 correction supersedes the CAC wording. Its calculation, the view window and platforms, and revenue currency, period and basis remain unspecified. Downloads describe neither usage nor a first-month result.
 - The personal Instagram account has 13.1k+ followers and 10.2M+ views. Reach can overlap between projects and the account. Keep totals separate. Work uses September 2025 for his creator role. The timeline retains his July 2025 first videos.
 - Hall of Hacks has 20,000+ site visits and 200,000+ organic views. Keep these separate from the first-month user estimate, the registration range and the individual launch Reel’s historical views. No timeframe is inferred for the new figures.
 - [Projects](https://www.linkedin.com/in/matthew-chan-12546339b/details/projects/) supplies the live demos, MediaPipe, Kairo surveys and user count. Experience supplies the competitions, dates and results, including the ten-person Investify team. The [Shipaton credential](https://www.shipaton.com/verify/SH26-D6ZK-31WF-RK10) confirms participation only. The profile’s semifinal label remains unresolved and is omitted.

@@ -1,1 +1,1 @@
-I built Hall of Hacks in 3 days so people could look through winning hackathon projects and get ideas for their own. I collected 50+ projects from Devpost. The site got 20,000+ visits, and my videos about it got 250,000+ organic views. ([Watch here](https://www.instagram.com/reel/DZi9egTviPh/))
+I built Hall of Hacks so people could look through winning hackathon projects and get ideas for their own. I collected 50+ projects from Devpost. The site got 20,000+ visits, and my videos about it got 250,000+ organic views. ([Watch here](https://www.instagram.com/reel/DZi9egTviPh/))
