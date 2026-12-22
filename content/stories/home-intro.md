@@ -1,1 +1,1 @@
-i'm 16, from Vancouver, Canada and a Junior @ [Crimson Global Academy](https://www.crimsonglobalacademy.school/ca)
+i'm 16, from Vancouver, Canada and in Grade 11 @ [Crimson Global Academy](https://www.crimsonglobalacademy.school/ca)

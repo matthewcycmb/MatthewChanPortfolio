@@ -30,13 +30,16 @@ async function checkHome(page) {
   const frame = await portrait.boundingBox();
   const greeting = await page.locator('.intro-copy h1').boundingBox();
   assert.ok(frame.width >= 148 && frame.y + frame.height < greeting.y, 'The enlarged portrait sits above the greeting');
-  assert.match(await page.locator('.intro-copy').innerText(), /Vancouver, Canada and a Junior @ Crimson Global Academy/);
+  assert.match(await page.locator('.intro-copy').innerText(), /Vancouver, Canada and in Grade 11 @ Crimson Global Academy/);
   assert.match(await page.locator('.intro-project').innerText(), /35,000\+ downloads, solo\./);
   const academy = page.getByRole('link', { name: 'The Horowitz Andreessen Academy' });
   const academyVideo = 'https://www.instagram.com/p/DgsjODxBC9y/';
   assert.equal(await page.locator('.intro-project').locator(academy).getAttribute('href'), academyVideo);
   assert.equal(await page.getByRole('link', { name: /read the konvo story/i }).count(), 0);
-  assert.equal(await page.locator('#age-12 + ul li').count(), 2);
+  assert.deepEqual((await page.locator('#age-12 + ul li').allInnerTexts()).slice(1), [
+    "built b'gc - 3,000 members on roblox",
+    'hired a team of 4 (16 - 19 year olds)',
+  ]);
   assert.match(await page.locator('#age-12 + ul').innerText(), /5K\+ USD/);
   assert.equal(await page.locator('[aria-labelledby="age-12"] img').count(), 0);
   const age15 = page.locator('#age-15 + ul');

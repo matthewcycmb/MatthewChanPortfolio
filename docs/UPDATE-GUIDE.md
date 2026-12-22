@@ -14,7 +14,7 @@ The App and Website controls switch between `coverlane.appScreens` and `coverlan
 
 The navigation home link uses the original blue square. The homepage portrait uses `photos.profile` from `content/photos.ts`. The browser tab uses the matching `app/icon.png`. Keep the introduction beneath the photo in `home-intro.md` and the Konvo paragraph below it in `home-konvo.md`. Both files live in `content/stories/`.
 
-In `overview-age-16.md`, keep YC Startup School and the Z Fellows interview on consecutive lines. The “Applying to” line in `overview-age-16-closing.md` links to the Academy website. The Instagram feature stays in `home-konvo.md`. The @12 entry contains two bullets. The individual Roblox photos remain on the timeline.
+In `overview-age-16.md`, keep YC Startup School and the Z Fellows interview on consecutive lines. The “Applying to” line in `overview-age-16-closing.md` links to the Academy website. The Instagram feature stays in `home-konvo.md`. The @12 entry lists hiring a team directly after the b'gc group. The individual Roblox photos remain on the timeline.
 
 ## December 17, 2026 overview and LinkedIn update
 
