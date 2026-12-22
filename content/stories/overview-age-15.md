@@ -1,10 +1,10 @@
-1st place @ [TechTO × Althra Hackathon](/timeline#chapter-hackathon) ([YC judges](https://luma.com/techto-hackaton-web-summit-may-10-2026))
+1st place @ TechTO × Althra Hackathon (YC judges)
 
-1st place @ [Games4Change](/timeline#chapter-reef-defenders) at the University of Hong Kong
+1st place @ Games4Change at the University of Hong Kong
 
-Top 5 @ [XD Hacks Mini Hackathon](/timeline#chapter-snorx)
+Top 5 @ XD Hacks Mini Hackathon
 
-Honorable mention @ [University of British Columbia MET Hackathon](/timeline#chapter-asku)
+Honorable mention @ University of British Columbia MET Hackathon
 
 built [Hall of Hacks](https://hallofhackss.com/), a database of 50+ winning hackathon projects
 

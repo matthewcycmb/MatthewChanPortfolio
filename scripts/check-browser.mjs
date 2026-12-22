@@ -40,17 +40,14 @@ async function checkHome(page) {
   assert.match(await page.locator('#age-12 + ul').innerText(), /5K\+ USD/);
   assert.equal(await page.locator('[aria-labelledby="age-12"] img').count(), 0);
   const age15 = page.locator('#age-15 + ul');
-  const results = age15.locator('li:has(a[href^="/timeline#chapter-"])');
+  const results = age15.locator('li:nth-child(-n+4)');
   assert.deepEqual(await results.allInnerTexts(), [
     '1st place @ TechTO × Althra Hackathon (YC judges)',
     '1st place @ Games4Change at the University of Hong Kong',
     'Top 5 @ XD Hacks Mini Hackathon',
     'Honorable mention @ University of British Columbia MET Hackathon',
   ]);
-  assert.deepEqual(await results.locator('a[href^="/timeline#"]').evaluateAll(links => links.map(a => a.hash)), [
-    '#chapter-hackathon', '#chapter-reef-defenders', '#chapter-snorx', '#chapter-asku',
-  ]);
-  assert.equal(await age15.getByRole('link', { name: 'YC judges' }).getAttribute('href'), 'https://luma.com/techto-hackaton-web-summit-may-10-2026');
+  assert.equal(await results.locator('a').count(), 0);
   const hallOfHacks = age15.getByRole('link', { name: 'Hall of Hacks', exact: true });
   assert.equal(await hallOfHacks.getAttribute('href'), 'https://hallofhackss.com/');
   assert.equal(await hallOfHacks.getAttribute('target'), '_blank');
@@ -63,7 +60,7 @@ async function checkHome(page) {
   assert.match(age16, /35K\+ downloads, 5M\+ organic views & 5 figures in revenue/);
   assert.match(age16, /\$0 spent on marketing\./);
   const acceptance = page.locator('#age-16 + .age-lines > p:has(a[href*="matthewasherelol"]) + p');
-  assert.equal((await acceptance.innerText()).replaceAll('\u00a0', ' '), "Accepted to YC Startup School @ London '27\nInterviewed with Cory Levy @ Z Fellows");
+  assert.equal((await acceptance.innerText()).replaceAll('\u00a0', ' '), "Accepted to YC Startup School @ London '27\nInterviewed by Cory Levy @ Z Fellows");
   assert.equal(await acceptance.locator('br').count(), 1);
   const ycLink = acceptance.getByRole('link', { name: 'YC Startup School' });
   assert.equal(await ycLink.getAttribute('href'), ycSite);
@@ -430,18 +427,14 @@ try {
   assert.ok(await ticketLink.evaluate((link) => link === document.activeElement));
   report.checks.push('The YC link and ticket are separate keyboard targets. The ticket restores focus when dismissed.');
   await reduced.goto(base, { waitUntil: 'domcontentloaded' });
-  await reduced.getByRole('link', { name: 'TechTO × Althra Hackathon' }).press('Enter');
-  await reduced.waitForURL('**/timeline#chapter-hackathon');
-  await reduced.waitForFunction(() => {
-    const heading = document.querySelector('#chapter-hackathon h3')?.getBoundingClientRect();
-    return heading && heading.top >= 0 && heading.bottom <= innerHeight;
-  });
+  await reduced.locator('.home-header a[href="/timeline"]').press('Enter');
+  await reduced.waitForURL(base + '/timeline');
   const investify = reduced.locator('#chapter-investify .photo-print');
   await investify.press('Enter');
   await reduced.locator('#chapter-investify dialog[open] img').evaluate((image) => image.decode());
   await reduced.keyboard.press('Escape');
   assert.equal(await investify.evaluate((link) => link === document.activeElement), true);
-  report.checks.push('The TechTO result and Investify presentation open by keyboard with reduced motion.');
+  report.checks.push('The timeline and Investify presentation open by keyboard with reduced motion.');
   await reduced.goto(base + '/work/konvo', { waitUntil: 'domcontentloaded' });
   const reducedSummary = reduced.locator('#update-july-2026-api summary');
   await reducedSummary.focus();
@@ -501,11 +494,6 @@ try {
   await nojs.waitForURL(base + '/');
   assert.equal(await nojs.locator('.timeline').count(), 0);
   assert.equal(await nojs.locator('.work-list').count(), 0);
-  await nojs.getByRole('link', { name: 'TechTO × Althra Hackathon' }).click();
-  await nojs.waitForURL('**/timeline#chapter-hackathon');
-  assert.ok(await nojs.locator('#chapter-hackathon h3').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight));
-  await nojs.goBack();
-  await nojs.waitForURL(base + '/');
   await nojs.locator('.home-header a[href="/timeline"]').click();
   await nojs.waitForURL(base + '/timeline');
   await checkTimeline(nojs);

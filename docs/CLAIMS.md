@@ -12,7 +12,7 @@ Matthew reports that the 30+ creators he recruited for Coverlane have 392K+ foll
 
 ## December 21, 2026 homepage follow-up
 
-Matthew supplied “$0 spent on marketing.” for Konvo. This broader statement is self-reported. The earlier campaign notes cover paid advertising on launch Reels only. His interview with Cory at Z Fellows is also self-reported and gives no selection outcome. “YC judges” links to the event panel and refers to founders of YC-backed companies. The event listing does not establish official roles at Y Combinator.
+Matthew supplied “$0 spent on marketing.” for Konvo. This broader statement is self-reported. The earlier campaign notes cover paid advertising on launch Reels only. Matthew says Cory Levy interviewed him at Z Fellows and gives no selection outcome. “YC judges” refers to founders of YC-backed companies. The event listing does not establish official roles at Y Combinator.
 
 ## December 21, 2026 portfolio corrections
 

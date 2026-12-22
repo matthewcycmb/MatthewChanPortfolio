@@ -6,4 +6,4 @@ $0 spent on marketing.
 hit 13K+ Followers & 10.2M+ Views on [@matthewasherelol](https://www.instagram.com/matthewasherelol/)
 
 Accepted to [YC Startup School](https://www.ycombinator.com/) @ London '27\
-Interviewed with [Cory Levy](https://x.com/cory) @ [Z Fellows](https://www.zfellows.com/)
+Interviewed by [Cory Levy](https://x.com/cory) @ [Z Fellows](https://www.zfellows.com/)
