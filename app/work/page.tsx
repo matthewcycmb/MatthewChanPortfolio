@@ -19,14 +19,12 @@ export default function Work() {
     <header className="intro"><h1>work</h1></header>
     <ul className="work-list">{work.map((project) => {
       const stack = <PhotoStack photos={project.photos} label={project.name.toLowerCase()} />;
-      if (project.ticket) return <li key={project.name} id={project.id}>
-        <PhotoLink className="work-link work-ticket" photo={project.ticket}>
-          {stack}
-          <span className="work-title">{project.name}</span>
-          <span className="work-date">{project.period}</span>
-          <span className="ticket-preview">
-            <Image src={project.ticket.src} width={project.ticket.width} height={project.ticket.height} sizes="180px" alt="View ticket" />
-          </span>
+      if (project.ticket) return <li key={project.name} id={project.id} className="work-link work-ticket">
+        {stack}
+        <a className="work-title" href={project.href} target="_blank" rel="noreferrer">{project.name}</a>
+        <span className="work-date">{project.period}</span>
+        <PhotoLink className="ticket-preview" photo={project.ticket}>
+          <Image src={project.ticket.src} width={project.ticket.width} height={project.ticket.height} sizes="180px" alt="View ticket" />
         </PhotoLink>
       </li>;
       const external = project.href.startsWith('https:');

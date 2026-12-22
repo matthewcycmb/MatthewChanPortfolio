@@ -69,9 +69,9 @@ export const ageOverview = [
 ];
 
 export const work = [
-  { name: "Konvo: DM's Only (35K+ downloads, 5M+ views)", period: 'Jul 2026 → now', status: 'iPhone, Android and Chrome', story: 'work-konvo', href: '/work/konvo', photos: [photos.konvoCover] },
-  { name: '@matthewasherelol on instagram (13.1K+)', period: 'Sep 2025 → now', status: 'Videos about Konvo, my hackathon journey and my story', story: 'work-instagram', href: links.instagram, photos: [photos.instagramLogo] },
-  { id: 'yc-startup-school', name: 'Accepted to YC Startup School', period: 'London, UK · February 6, 2027', photos: [photos.ycLogo], ticket: photos.ycTicket },
+  { name: "Konvo: DM's Only (35K+ downloads, 5M+ views)", period: 'Jul 2026 → now', status: 'iPhone, Android and Chrome', story: 'work-konvo', href: '/work/konvo', photos: [photos.konvoIcon] },
+  { name: '@matthewasherelol (13.1K+ Followers, 10.1M+ views)', period: 'Sep 2025 → now', status: 'Videos about Konvo, my hackathon journey and my story', story: 'work-instagram', href: links.instagram, photos: [photos.instagramLogo] },
+  { id: 'yc-startup-school', name: 'Accepted to YC Startup School', href: 'https://www.ycombinator.com/', period: 'London, UK · February 6, 2027', photos: [photos.ycLogo], ticket: photos.ycTicket },
 ];
 
 export const coverlane = {
@@ -84,7 +84,7 @@ export const coverlane = {
 
 export const projects = [
   { name: `${coverlane.name} (30+ Creators, 392K+ Followers)`, href: coverlane.href, period: 'Nov 2026 → Present', logo: photos.coverlane, story: 'work-coverlane' },
-  { name: 'Hall of Hacks (20K+ visits, 250K+ organic views)', href: '/work/hall-of-hacks', period: 'Jun → Jul 2026', logo: photos.hallOfHacksLogo, story: 'work-hall-of-hacks' },
+  { name: 'Hall of Hacks (20K+ visits, 250K+ organic views)', href: '/work/hall-of-hacks', period: 'Jun → Jul 2026', logo: photos.hallOfHacksIcon, story: 'work-hall-of-hacks' },
 ];
 
 export const hallOfHacksJournal = {

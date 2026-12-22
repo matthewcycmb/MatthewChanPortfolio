@@ -2,6 +2,8 @@
 
 ## December 21, 2026 Work page
 
+Matthew supplied 13.1K+ followers and 10.1M+ views for the Instagram listing on Work. The Work thumbnails use the existing Konvo app icon and the [Hall of Hacks crocodile icon](https://hallofhackss.com/icon.png). The project pages retain their original covers.
+
 The Work titles use Matthew’s existing figures for Konvo downloads and views, Hall of Hacks visits and organic views. The Instagram row uses the [180-pixel Instagram icon](https://static.cdninstagram.com/rsrc.php/yw/r/icwX0xAk0pz.webp) from [Instagram](https://www.instagram.com/).
 
 ## December 21, 2026 Coverlane
