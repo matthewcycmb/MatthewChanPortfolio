@@ -32,7 +32,7 @@ async function checkHome(page) {
   assert.ok(frame.width >= 148 && frame.y + frame.height < greeting.y, 'The enlarged portrait sits above the greeting');
   assert.match(await page.locator('.intro-copy').innerText(), /Vancouver, Canada and in Grade 11 @ Crimson Global Academy/);
   const bio = page.locator('.intro-copy p:has(a) + p');
-  assert.equal(await bio.innerText(), "i'm obsessed with building consumer products to solve my own problems.");
+  assert.equal(await bio.innerText(), "i'm obsessed with building consumer products that solves my own problems");
   if (page.viewportSize().width >= 768) {
     assert.ok(await bio.evaluate(p => p.clientHeight <= Math.ceil(parseFloat(getComputedStyle(p).lineHeight))), 'Intro fits on one desktop line');
   }
