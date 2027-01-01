@@ -36,6 +36,10 @@ function hrefs(links) {
   return links.evaluateAll(anchors => anchors.map(link => link.getAttribute('href')));
 }
 async function checkNavigation(page, route) {
+  const x = page.locator('footer').getByRole('link', { name: 'X (@matthewcychan)', exact: true });
+  assert.equal(await x.getAttribute('href'), 'https://x.com/matthewcychan');
+  assert.equal(await x.getAttribute('target'), '_blank');
+  assert.equal(await x.locator('use').getAttribute('href'), '/icons/social.svg#x');
   const header = page.locator('.home-header');
   const nav = header.getByRole('navigation', { name: 'Main navigation' });
   assert.deepEqual(await hrefs(nav.locator('a')), navRoutes);
@@ -55,7 +59,7 @@ async function checkHome(page) {
     '/work/konvo', '/work/coverlane', 'https://www.instagram.com/matthewasherelol/',
   ]);
   assert.match(paragraphs[0], /It has 40,000\+ downloads\.$/);
-  assert.match(paragraphs[1], /with 400K\+ combined followers/);
+  assert.equal(paragraphs[1], 'I previously built Coverlane, the Spotify for Instagram music cover artists, and recruited more than 30 artists with 400K+ combined followers. I did it all solo in 20 days, for free.');
   assert.equal(await intro.locator('p').nth(2).locator('br').count(), 1);
   assert.equal(paragraphs[2], 'When I have time, I make videos on Instagram, where I have 12,800+ followers and\n10.2 million views. Feel free to check out my account here.');
   const account = intro.getByRole('link', { name: 'here', exact: true });

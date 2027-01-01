@@ -3,7 +3,7 @@ export { collection as pokemonCollection } from './pokemon';
 
 export const profile = {
   name: 'Matthew Chan', age: 16, schoolYear: 'Grade 11', location: 'Vancouver, Canada',
-  graduation: '2028', updated: 'December 31, 2026', updatedISO: '2026-12-31',
+  graduation: '2028', updated: 'January 1, 2027', updatedISO: '2027-01-01',
   intro: 'Hello, I’m Matthew, a Grade 11 student at Crimson Global Academy. Outside of building things, I enjoy playing tennis, pickleball, watching Korean dramas with my mom and watching YouTube.',
 };
 
@@ -22,6 +22,7 @@ export const links = {
   paywallTest: 'https://github.com/matthewcycmb/konvo/blob/shipaton-2026-v1.9.0/wrapper/test/test_cage.js',
   linkedin: 'https://www.linkedin.com/in/matthew-chan-12546339b/',
   instagram: 'https://www.instagram.com/matthewasherelol/',
+  x: 'https://x.com/matthewcychan',
   hallOfHacks: 'https://hallofhackss.com/',
   hallOfHacksFeed: 'https://hallofhackss.com/feed',
   hallOfHacksReel: 'https://www.instagram.com/reel/DZi9egTviPh/',

@@ -6,6 +6,7 @@ const profiles = [
   ['github', 'GitHub'],
   ['linkedin', 'LinkedIn'],
   ['instagram', 'Instagram'],
+  ['x', 'X (@matthewcychan)'],
 ] as const;
 
 export function Footer() {
