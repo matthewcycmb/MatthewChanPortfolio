@@ -1,7 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import Image from 'next/image';
+import Image from '@/components/portfolio-image';
 import { collection, colors, type Card } from '@/content/pokemon';
 import styles from './collection.module.css';
 

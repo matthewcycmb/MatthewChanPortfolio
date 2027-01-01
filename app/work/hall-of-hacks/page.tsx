@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
+import Image from '@/components/portfolio-image';
 import { hallOfHacksJournal, links } from '@/content/portfolio';
 import { photos } from '@/content/photos';
 import { Story } from '@/components/story';
 import { Photo } from '@/components/photo';
-import { Footer } from '@/components/footer';
+import { PortfolioPage } from '@/components/portfolio-page';
 
 export const metadata: Metadata = {
   title: 'Hall of Hacks | Matthew Chan',
@@ -14,13 +14,11 @@ export const metadata: Metadata = {
 
 export default function HallOfHacks() {
   const { title, role, period, cover } = hallOfHacksJournal;
-  return <div className="page case-page">
-    <a className="skip-link" href="#main">Skip to content</a>
-    <Link className="back-link" href="/work" aria-label="Back to work"><span aria-hidden="true">‹</span></Link>
-    <main id="main">
+  return <PortfolioPage currentPage="work">
+    <article className="case-page">
       <figure className="case-product-cover">
         <div className="product-print">
-          <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} sizes="(max-width: 554px) calc(100vw - 64px), 482px" loading="eager" />
+          <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} sizes="(max-width: 688px) calc(100vw - 48px), 640px" loading="eager" />
         </div>
       </figure>
       <header className="case-header">
@@ -52,7 +50,6 @@ export default function HallOfHacks() {
       <div className="prose journal-copy"><Story slug="hall-of-hacks-launch" /></div>
       <div className="prose journal-copy"><Story slug="hall-of-hacks-reflection" /></div>
       <div className="case-end"><Link href="/work">← Back to work</Link></div>
-    </main>
-    <Footer />
-  </div>;
+    </article>
+  </PortfolioPage>;
 }

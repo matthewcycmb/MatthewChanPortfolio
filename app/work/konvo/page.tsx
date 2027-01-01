@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
+import Image from '@/components/portfolio-image';
 import { links, projectVideos } from '@/content/portfolio';
 import { photos } from '@/content/photos';
 import { Story } from '@/components/story';
-import { Footer } from '@/components/footer';
+import { PortfolioPage } from '@/components/portfolio-page';
 import { Video } from '@/components/video';
 import { Photo } from '@/components/photo';
 import { KonvoUpdates } from '@/components/konvo-updates';
@@ -13,13 +13,11 @@ export const metadata: Metadata = { title: 'Konvo | Matthew Chan', description: 
 
 export default function Konvo() {
   const cover = photos.konvoCover;
-  return <div className="page case-page">
-    <a className="skip-link" href="#main">Skip to content</a>
-    <Link className="back-link" href="/work" aria-label="Back to work"><span aria-hidden="true">‹</span></Link>
-    <main id="main">
+  return <PortfolioPage currentPage="work">
+    <article className="case-page">
       <figure className="case-product-cover">
         <a className="product-print" href={cover.src} aria-label={`Enlarge photo: ${cover.alt}`}>
-          <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} sizes="(max-width: 554px) calc(100vw - 64px), 482px" loading="eager" />
+          <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} sizes="(max-width: 688px) calc(100vw - 48px), 640px" loading="eager" />
         </a>
       </figure>
       <header className="case-header">
@@ -51,7 +49,6 @@ export default function Konvo() {
       </details>
       <KonvoUpdates />
       <div className="case-end"><Link href="/work">← Back to work</Link></div>
-    </main>
-    <Footer />
-  </div>;
+    </article>
+  </PortfolioPage>;
 }

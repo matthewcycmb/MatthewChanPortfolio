@@ -1,6 +1,8 @@
 # Updating Matthew’s portfolio
 
-Run `npm ci`, then `npm run dev`. Open http://localhost:3000 to preview the site and YouTube players.
+## Profile version, December 31, 2026
+
+Use [the current editing guide](../README.md) for the main portfolio. The introduction is in `content/stories/profile.md`. Change the current results there as well as on About, Work, Timeline and the relevant project page. The earlier notes below provide background on the original version, including its layout and deployment.
 
 ## Coverlane
 

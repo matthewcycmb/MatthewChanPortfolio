@@ -21,7 +21,7 @@
   display: grid;
   place-items: center;
 }
-.collection :is(button, a):focus-visible { outline: 2px solid #356da8; outline-offset: 4px; }
+.collection :is(button, a):focus-visible { outline-offset: 4px; }
 .palette { display: flex; margin-inline: -8px; }
 .palette button { width: 32px; height: 44px; border-radius: 20px; }
 .palette span {
@@ -161,7 +161,7 @@
 }
 .value { text-align: right; white-space: nowrap; }
 .value a { font-variant-numeric: tabular-nums; }
-.value a:hover { color: #356da8; }
+.value a:hover { color: var(--accent); }
 .value svg { margin-left: 2px; width: .65em; height: .65em; vertical-align: .15em; }
 .controls {
   display: flex;

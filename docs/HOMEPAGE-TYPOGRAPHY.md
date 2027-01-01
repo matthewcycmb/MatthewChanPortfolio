@@ -1,5 +1,13 @@
 # Homepage reference measurements
 
+## December 31, 2026
+
+The portfolio uses [Hayden Bleasel’s dark profile](https://haydenbleasel.com/) as its typography and color reference. The local Inter variable font in `app/fonts/inter-latin.woff2` matches the reference file byte for byte. Its SIL Open Font License is in `app/fonts/LICENSE-inter.txt`. The root layout applies a 98% size adjustment.
+
+Body copy and inline links use 16px Inter at weight 400 with 28px line height and −0.38px letter spacing. The name and section headings use weight 560. Navigation uses 14px Inter with 24.5px line height and −0.24px letter spacing. The background is `#111111`, body text is `#d6d6d6`, section headings are `#f5f5f5` and secondary text is `#969696`. The measurements below describe earlier versions.
+
+## Previous typography
+
 October 1 age-16 paragraph spacing: Matthew’s supplied 512 × 298 screenshot has regular text starting at image rows 80 and 134, with the separated closing text at row 218. At its 2× display scale, these 54px/84px steps correspond to 27px CSS line height and a 15px extra gap before the closing line. Age 16 now uses 15px type with line-height 1.8 and a 15px closing margin. Its existing age label retains 27px line height and 15px bottom margin. Ages 12 and 15 keep the 21px bullet line height. The section heading now reads “SO FAR:”.
 
 Latest October 1 adjustment: the navigation is now constrained to the same centered 650px outer width as the content, with matching 32px desktop/24px mobile gutters. Its vertical padding is 8px, and the column starts 32px below the header at all widths. Home is a visible fourth label with the same current-page underline. Mobile link gaps are 12px, reducing to 8px at widths up to 360px to keep all four labels on one row. This supersedes the earlier full-width header and larger title gap described below.

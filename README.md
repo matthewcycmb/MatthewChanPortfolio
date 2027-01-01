@@ -1,23 +1,21 @@
-# Matthew Chan's portfolio
+# Matthew Chan’s profile
 
-The homepage has an introduction, age overview and a preview of the Pokemon Collection at `/pokemon`. The shared navigation also links to `/work` and `/timeline`. Konvo has a separate case study, and Hall of Hacks has a one-page journal with database screenshots and the launch Reel. Content is editable in plain files.
+Vercel deploys the `main` branch of [MatthewChanPortfolio](https://github.com/matthewcycmb/MatthewChanPortfolio) to [matthewcychan.com](https://matthewcychan.com/) through the `matthew` project.
 
-```sh
-npm ci
-npm run dev
-```
+## Preview
 
-[Preview the portfolio locally](http://localhost:3000)
+Run `npm ci` for a fresh checkout, then `npm run dev`. The production preview uses `npm run build` followed by `npm start`. Both commands serve [localhost:3001](http://localhost:3001/). Page visits to `127.0.0.1:3001` redirect there so YouTube can play the Coverlane video.
 
-Start with [the update guide](docs/UPDATE-GUIDE.md). Matthew's answers are retained in [the interview record](docs/INTERVIEW.md), and publication boundaries in [the claims audit](docs/CLAIMS.md).
+## Edit
 
-See the [monthly layout preview on Konvo](http://127.0.0.1:3000/work/konvo#monthly-updates). July and September have text and photo placeholders ready to fill in. Optional private writing files: [July 2026](private/journal/2026-07.md), [September 2026](private/journal/2026-09.md), and [the reusable template](docs/MONTHLY-TEMPLATE.md).
+- Edit the three opening paragraphs in [profile.md](content/stories/profile.md).
+- The [selected projects](content/portfolio.ts) point to the project pages and the short descriptions in `content/stories/profile-*.md`.
+- The [writing archive](http://localhost:3001/writing) remains available by direct link. It lists published [Konvo updates](content/konvo.ts) in reverse order.
+- The portrait, age overview and card preview now live on [About](http://localhost:3001/about). The full project stories, timeline and Pokémon collection retain their URLs.
+- The footer theme switch remembers a visitor’s choice in local storage. Dark mode is the default.
 
-```sh
-npm run check
-npm run build
-```
+See the [interview record](docs/INTERVIEW.md) and [claims audit](docs/CLAIMS.md) for the source material and publication boundaries.
 
-No CMS, database, tracking, or external font service. Raw evidence is never served. The local review panel is disabled in every production build.
+## Check
 
-Vercel deployments use the repository root and the Next.js framework preset pinned in `vercel.json`. Keep the output directory on its framework default; `public/` contains assets, not the built pages. Pushes to `main` trigger the connected Vercel projects.
+Run `npm run check` and `npm run build`. With the production preview running, use `node scripts/check-browser.mjs` to test the ten pages. Set `PORTFOLIO_SCREENSHOTS=0` to save only the JSON report.

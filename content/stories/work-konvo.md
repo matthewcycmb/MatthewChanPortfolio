@@ -1,1 +1,1 @@
-Built Instagram without Reels, currently on iPhone, Android & Chrome
+Built Instagram without Reels, currently on IOS & Android

@@ -1,5 +1,5 @@
 import 'server-only';
-import Image from 'next/image';
+import Image from '@/components/portfolio-image';
 import Link from 'next/link';
 import { konvoUpdates } from '@/content/konvo';
 import { isLocalReview } from '@/lib/publication';

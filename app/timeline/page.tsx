@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Timeline | Matthew Chan' };
 
 export default function Timeline() {
   return <PortfolioPage currentPage="timeline">
-    <header className="intro"><h1>timeline</h1></header>
+    <header className="intro"><h1>Timeline</h1></header>
     <ol className="timeline">{timeline.map((entry) => <li key={entry.id} id={`chapter-${entry.id}`}>
       <header className="timeline-heading">
         <span className="timeline-date">{entry.period}</span>

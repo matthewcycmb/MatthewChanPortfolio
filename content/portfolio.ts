@@ -3,7 +3,7 @@ export { collection as pokemonCollection } from './pokemon';
 
 export const profile = {
   name: 'Matthew Chan', age: 16, schoolYear: 'Grade 11', location: 'Vancouver, Canada',
-  graduation: '2028', updated: 'December 21, 2026', updatedISO: '2026-12-21',
+  graduation: '2028', updated: 'December 31, 2026', updatedISO: '2026-12-31',
   intro: 'Hello, I’m Matthew, a Grade 11 student at Crimson Global Academy. Outside of building things, I enjoy playing tennis, pickleball, watching Korean dramas with my mom and watching YouTube.',
 };
 
@@ -46,11 +46,6 @@ export const projectVideos = {
   },
 };
 
-export const homeIntro = {
-  story: 'home-intro',
-  label: 'KONVOINSTALL.COM', href: links.konvo, projectStory: 'home-konvo',
-};
-
 export const onboardingGallery = {
   href: '/work/konvo/onboarding',
   backHref: '/work/konvo#update-october-16-18-2026',
@@ -69,8 +64,8 @@ export const ageOverview = [
 ];
 
 export const work = [
-  { name: "Konvo: DM's Only (35K+ downloads, 5M+ views)", period: 'Jul 2026 → now', status: 'iPhone, Android and Chrome', story: 'work-konvo', href: '/work/konvo', photos: [photos.konvoIcon] },
-  { name: '@matthewasherelol (13.1K+ Followers, 10.2M+ views)', period: 'Sep 2025 → now', status: 'Videos about Konvo, my hackathon journey and my story', story: 'work-instagram', href: links.instagram, photos: [photos.instagramLogo] },
+  { name: "Konvo: DM's Only (40K+ downloads, 5M+ views)", period: 'Jul 2026 → now', status: 'IOS & Android', story: 'work-konvo', href: '/work/konvo', photos: [photos.konvoIcon] },
+  { name: '@matthewasherelol (12.8K+ Followers, 10.2M+ views)', period: 'Sep 2025 → now', status: 'Videos about Konvo, my hackathon journey and my story', story: 'work-instagram', href: links.instagram, photos: [photos.instagramLogo] },
   { id: 'yc-startup-school', name: 'Accepted to YC Startup School', href: 'https://www.ycombinator.com/', period: 'London, UK · February 6, 2027', photos: [photos.ycLogo], ticket: photos.ycTicket },
 ];
 
@@ -83,8 +78,14 @@ export const coverlane = {
 };
 
 export const projects = [
-  { name: `${coverlane.name} (30+ Creators, 392K+ Followers)`, href: coverlane.href, period: 'Nov 2026 → Present', logo: photos.coverlane, story: 'work-coverlane' },
+  { name: `${coverlane.name} (30+ Creators, 400K+ Followers)`, href: coverlane.href, period: 'Nov 2026 → Present', logo: photos.coverlane, story: 'work-coverlane' },
   { name: 'Hall of Hacks (20K+ visits, 250K+ organic views)', href: '/work/hall-of-hacks', period: 'Jun → Jul 2026', logo: photos.hallOfHacksIcon, story: 'work-hall-of-hacks' },
+];
+
+export const selectedProjects = [
+  { name: 'Konvo', href: '/work/konvo', icon: photos.konvoIcon, story: 'profile-konvo' },
+  { name: coverlane.name, href: coverlane.href, icon: photos.coverlane, story: 'profile-coverlane' },
+  { name: 'Hall of Hacks', href: '/work/hall-of-hacks', icon: photos.hallOfHacksIcon, story: 'profile-hall-of-hacks' },
 ];
 
 export const hallOfHacksJournal = {
@@ -112,8 +113,6 @@ export const timeline: TimelineEntry[] = [
   { id: 'strive', period: 'Feb 2026', title: '2nd Place - Strive Business Case Competition', story: 'timeline-strive' },
   { id: 'reef-defenders', period: 'Mar 2026', title: '1st Place - Games4Change at the University of Hong Kong', story: 'timeline-reef-defenders' },
   { id: 'hackathon', period: 'May 2026', title: '1st Place - TechTO × Althra Hackathon', story: 'timeline-hackathon', more: 'timeline-more-hackathon', media: [{ photo: photos.techtoHackathon, label: 'I built Smii. Julia Sung led the pitch.' }], href: links.hackathonResult, label: 'The organizer’s recap' },
-  { id: 'snorx', period: 'May 2026', title: 'Top 5 - XD Hacks Mini Hackathon', story: 'timeline-snorx' },
-  { id: 'asku', period: 'Jun 2026', title: 'Honorable Mention - UBC MET Hackathon', story: 'timeline-asku' },
   { id: 'hall-of-hacks', period: 'Jun 2026', title: 'Launched my first software product', story: 'timeline-hall-of-hacks', more: 'timeline-more-hall-of-hacks', media: [{ photo: photos.hallOfHacksLogo, label: 'Hall of Hacks' }], href: '/work/hall-of-hacks', label: 'The full Hall of Hacks story' },
   { id: 'investify', period: 'Jul 2026', title: '2nd runner up - HKU YBP Case Competition', story: 'timeline-investify', media: [{ photo: photos.investify, label: 'Presenting Investify at HKU' }] },
   { id: 'konvo', period: 'Sep 2026', title: 'Launched my first mobile app', story: 'timeline-konvo', more: 'timeline-more-konvo', media: [{ photo: photos.konvoAppStoreTimeline, label: 'App Store' }], href: '/work/konvo', label: 'The full Konvo story' },

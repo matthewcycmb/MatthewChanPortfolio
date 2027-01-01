@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/portfolio-image';
 import type { PortfolioPhoto } from '@/content/photos';
 
 export function PhotoStack({ photos, label }: { photos: PortfolioPhoto[]; label?: string }) {

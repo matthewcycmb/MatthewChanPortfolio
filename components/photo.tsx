@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactNode, useRef } from 'react';
-import Image from 'next/image';
+import Image from '@/components/portfolio-image';
 import type { PortfolioPhoto } from '@/content/photos';
 
 export function PhotoLink({ photo, children, className, label }: { photo: PortfolioPhoto; children: ReactNode; className: string; label?: string }) {

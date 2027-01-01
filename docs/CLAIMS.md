@@ -1,5 +1,11 @@
 # Claims and asset audit
 
+## December 31, 2026 portfolio update
+
+Matthew reports 40,000+ cumulative Konvo downloads across 100+ countries and 12,800+ followers on his personal Instagram account, @matthewasherelol. December 31 is the date he supplied these figures. The precise analytics cutoff, download definition and country count remain unverified. The view counts are unchanged.
+
+Matthew’s revised introduction puts the combined following of the more than 30 artists he recruited for Coverlane at 400K+. This updates the December 21 figure. He describes building Coverlane and recruiting the artists solo in 20 days for free.
+
 ## December 21, 2026 Work page
 
 Matthew supplied 13.1K+ followers and 10.2M+ views for the Instagram listing on Work. The Work thumbnails use the existing Konvo app icon and the [Hall of Hacks crocodile icon](https://hallofhackss.com/icon.png). The project pages retain their original covers.

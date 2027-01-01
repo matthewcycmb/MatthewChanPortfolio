@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import Image from '@/components/portfolio-image';
 import Link from 'next/link';
 import { projects, work } from '@/content/portfolio';
 import type { PortfolioPhoto } from '@/content/photos';
@@ -16,7 +16,7 @@ function workLinkClass(photo?: PortfolioPhoto) {
 
 export default function Work() {
   return <PortfolioPage currentPage="work">
-    <header className="intro"><h1>work</h1></header>
+    <header className="intro"><h1>Work</h1></header>
     <ul className="work-list">{work.map((project) => {
       const stack = <PhotoStack photos={project.photos} label={project.name.toLowerCase()} />;
       if (project.ticket) return <li key={project.name} id={project.id} className="work-link work-ticket">

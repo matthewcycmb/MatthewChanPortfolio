@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { coverlane, links, projectVideos } from '@/content/portfolio';
-import { Footer } from '@/components/footer';
+import { PortfolioPage } from '@/components/portfolio-page';
 import { Photo } from '@/components/photo';
 import { Story } from '@/components/story';
 import { Video } from '@/components/video';
@@ -12,10 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function Coverlane() {
-  return <div className="page case-page">
-    <a className="skip-link" href="#main">Skip to content</a>
-    <Link className="back-link" href="/work" aria-label="Back to work"><span aria-hidden="true">‹</span></Link>
-    <main id="main" className="coverlane-page">
+  return <PortfolioPage currentPage="work">
+    <article className="case-page coverlane-page">
       <header className="case-header coverlane-header">
         <h1>{coverlane.name}</h1>
         <fieldset className="coverlane-switch" aria-label="Coverlane screenshots">
@@ -31,10 +29,10 @@ export default function Coverlane() {
       </header>
       <div className="product-print coverlane-cover">
         <div id="coverlane-app" className="coverlane-preview">
-          {coverlane.appScreens.map((photo) => <Photo key={photo.src} photo={photo} sizes="(max-width: 554px) 28vw, 135px" />)}
+          {coverlane.appScreens.map((photo) => <Photo key={photo.src} photo={photo} sizes="(max-width: 688px) 28vw, 180px" />)}
         </div>
         <div id="coverlane-website" className="coverlane-website">
-          <Photo photo={coverlane.website} sizes="(max-width: 554px) calc(100vw - 64px), 482px" />
+          <Photo photo={coverlane.website} sizes="(max-width: 688px) calc(100vw - 48px), 640px" />
         </div>
       </div>
       <nav className="project-links" aria-label="Coverlane links">
@@ -44,7 +42,7 @@ export default function Coverlane() {
       </nav>
       <figure className="case-cover" id="coverlane-video"><Video {...projectVideos.coverlane} /></figure>
       <ul className="coverlane-note"><Story slug={coverlane.note} as="li" /></ul>
-    </main>
-    <Footer />
-  </div>;
+      <div className="case-end"><Link href="/work" aria-label="Back to work">← Back to work</Link></div>
+    </article>
+  </PortfolioPage>;
 }
