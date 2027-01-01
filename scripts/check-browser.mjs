@@ -56,10 +56,10 @@ async function checkHome(page) {
   const paragraphs = await intro.locator('p').allInnerTexts();
   assert.equal(paragraphs.length, 3);
   assert.deepEqual(await hrefs(intro.locator('p a')), [
-    '/work/konvo', '/work/coverlane', 'https://www.instagram.com/matthewasherelol/',
+    '/work/konvo', 'https://www.instagram.com/matthewasherelol/',
   ]);
-  assert.match(paragraphs[0], /It has 40,000\+ downloads\.$/);
-  assert.equal(paragraphs[1], 'I previously built Coverlane, the Spotify for Instagram music cover artists, and recruited more than 30 artists with 400K+ combined followers. I did it all solo in 20 days, for free.');
+  assert.equal(paragraphs[0], "I’m a 16-year-old student from Vancouver currently building Hugo, a unified inbox for WhatsApp, Instagram, and LinkedIn with a built-in AI assistant that understands what's important to you.");
+  assert.equal(paragraphs[1], 'I previously built Konvo, an app that removes Reels from Instagram and only shows your messages. I built and grew it solo to 40,000+ downloads.');
   assert.equal(await intro.locator('p').nth(2).locator('br').count(), 1);
   assert.equal(paragraphs[2], 'When I have time, I make videos on Instagram, where I have 12,800+ followers and\n10.2 million views. Feel free to check out my account here.');
   const account = intro.getByRole('link', { name: 'here', exact: true });
