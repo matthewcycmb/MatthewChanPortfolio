@@ -58,10 +58,19 @@ async function checkHome(page, { interactive = true } = {}) {
   assert.deepEqual(await hrefs(intro.locator('p a')), [
     '/work/konvo', 'https://www.instagram.com/matthewasherelol/',
   ]);
-  assert.equal(paragraphs[0], "I’m a 16-year-old student from Vancouver currently building Hugo, a unified inbox for WhatsApp, Instagram, and LinkedIn with a built-in AI assistant that understands what's important to you.");
+  assert.equal(paragraphs[0], "I’m a 16 year old high school student from Vancouver, currently building Hugo, a unified inbox for your WhatsApp, Instagram, and LinkedIn messages with a personal assistant that understands what's important to you.");
   assert.equal(paragraphs[1], 'I previously built Konvo, an app that removes Reels from Instagram and only shows your messages. I built and grew it solo to 40,000+ downloads.');
-  assert.equal(await intro.locator('p').nth(2).locator('br').count(), 1);
-  assert.equal(paragraphs[2], 'When I have time, I make videos on Instagram, where I have 12,800+ followers and\n10.2 million views. Feel free to check out my account here.');
+  const width = page.viewportSize().width;
+  const separator = width <= 640 ? ' ' : '\n';
+  assert.equal(paragraphs[2], `When I have time, I make videos on Instagram, where I have 12,800+ followers and${separator}10.2 million views. Feel free to check out my account here.`);
+  if (width <= 640) {
+    const column = await intro.boundingBox();
+    assert.equal(column.x, 24);
+    assert.equal(column.width, width - 48);
+    assert.equal(await intro.locator('p').first().evaluate(p => getComputedStyle(p).textWrap), 'wrap');
+    const nav = page.getByRole('navigation', { name: 'Main navigation' });
+    assert.equal(await nav.evaluate(el => getComputedStyle(el).columnGap), width <= 359 ? '14px' : '24px');
+  }
   const account = intro.getByRole('link', { name: 'here', exact: true });
   assert.equal(await account.getAttribute('href'), 'https://www.instagram.com/matthewasherelol/');
   assert.equal(await account.evaluate(link => getComputedStyle(link).textDecorationLine), 'underline');

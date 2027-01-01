@@ -1,4 +1,4 @@
-I’m a 16-year-old student from Vancouver currently building Hugo, a unified inbox for WhatsApp, Instagram, and LinkedIn with a built-in AI assistant that understands what's important to you.
+I’m a 16 year old high school student from Vancouver, currently building Hugo, a unified inbox for your WhatsApp, Instagram, and LinkedIn messages with a personal assistant that understands what's important to you.
 
 I previously built [Konvo](/work/konvo), an app that removes Reels from Instagram and only shows your messages. I built and grew it solo to 40,000+ downloads.
 

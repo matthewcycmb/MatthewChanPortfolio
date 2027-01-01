@@ -107,11 +107,11 @@
 }
 
 @media (max-width: 640px) {
-  .nav { --gap: clamp(.625rem, 25vw - 4.375rem, 1.5rem); }
+  .nav { --gap: 1.5rem; }
 }
 
 @media (max-width: 359px) {
-  .nav { --gap: clamp(.625rem, 25vw - 4.375rem, .875rem); }
+  .nav { --gap: .875rem; }
   .footer { column-gap: .75rem; }
   .controls, .controls nav { gap: .875rem; }
   .controls a::before, .toggle::before { inset-inline: -6px; }

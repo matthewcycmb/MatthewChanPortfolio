@@ -60,7 +60,9 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .home-page { margin-top: 4.5rem; }
 .home-page, .home-page > * { min-width: 0; }
 .home-shell[data-page="home"] .home-page { display: grid; gap: 4rem; }
-.profile-intro p { text-wrap: pretty; }
+@media (width > 640px) {
+  .profile-intro p { text-wrap: pretty; }
+}
 .profile-intro p + p, .intro-profile p { margin-top: 1.75rem; }
 .profile-projects ul, .writing-list { display: grid; gap: 1rem; margin-top: 1.75rem; }
 .profile-projects li {
@@ -84,7 +86,9 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   .home-header { flex-direction: column; align-items: start; gap: .75rem; }
   .home-page { margin-top: 3.5rem; }
   .home-shell[data-page="home"] .home-page { gap: 3.5rem; }
+  .profile-intro br { display: none; }
   .profile-projects li { grid-template-columns: 1.25rem minmax(0, 1fr); gap: .125rem .75rem; }
+  .profile-projects a { white-space: nowrap; }
   .profile-projects p { grid-column: 2; }
   .writing-list li { flex-direction: column; gap: .125rem; }
   .intro-profile .photo-figure { width: min(9rem, 44%); margin-left: 1rem; }
