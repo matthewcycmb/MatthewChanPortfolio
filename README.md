@@ -10,6 +10,7 @@ Run `npm ci` for a fresh checkout, then `npm run dev`. The production preview us
 
 - Edit the three opening paragraphs in [profile.md](content/stories/profile.md).
 - The [selected projects](content/portfolio.ts) point to the project pages and the short descriptions in `content/stories/profile-*.md`.
+- The [token activity helper](docs/TOKEN-ACTIVITY.md) keeps the chart below Selected projects up to date.
 - The [writing archive](http://localhost:3001/writing) remains available by direct link. It lists published [Konvo updates](content/konvo.ts) in reverse order.
 - The portrait, age overview and card preview now live on [About](http://localhost:3001/about). The full project stories, timeline and Pokémon collection retain their URLs.
 - The footer theme switch remembers a visitor’s choice in local storage. Dark mode is the default.

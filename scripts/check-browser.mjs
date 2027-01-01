@@ -51,7 +51,7 @@ async function checkNavigation(page, route) {
     assert.equal(await header.locator('a.site-name[href="/"]').innerText(), 'Matthew Chan');
   }
 }
-async function checkHome(page) {
+async function checkHome(page, { interactive = true } = {}) {
   const intro = page.locator('.profile-intro');
   const paragraphs = await intro.locator('p').allInnerTexts();
   assert.equal(paragraphs.length, 3);
@@ -77,6 +77,40 @@ async function checkHome(page) {
   ]);
   assert.equal(await page.locator('.profile-writing, .writing-list').count(), 0);
   assert.equal(await page.getByRole('heading', { name: 'Latest writing' }).count(), 0);
+  await checkTokenActivity(page, interactive);
+}
+async function checkTokenActivity(page, interactive) {
+  const activity = page.locator('.profile-projects + #token-activity');
+  assert.ok(await activity.getByRole('heading', { name: 'Token activity' }).isVisible());
+  const link = activity.getByRole('link', { name: 'Token activity on ChatGPT' });
+  assert.equal(await link.getAttribute('href'), 'https://chatgpt.com/u/jchanh');
+  assert.equal(await link.getAttribute('target'), '_blank');
+  const chart = activity.getByRole('slider');
+  assert.equal(await chart.getAttribute('data-view'), 'daily');
+  const days = await chart.locator('[data-level]').count();
+  assert.equal(Math.ceil(days / 7), 52);
+  assert.equal(await chart.getAttribute('aria-valuemax'), String(days));
+  assert.ok(await chart.locator('[data-level]:not([data-level="0"]):visible').count());
+  const months = await activity.locator('[aria-hidden="true"] > span:visible').allInnerTexts();
+  assert.ok(months.length > 1 && months.every(month => /^[A-Z][a-z]{2}$/.test(month)));
+  if (!interactive) return;
+
+  const views = activity.getByRole('group', { name: 'Activity view' });
+  assert.equal(await views.getByRole('button', { pressed: true }).innerText(), 'Daily');
+  for (const [name, detail] of [['Weekly', /^Week of /], ['Cumulative', /^Through /], ['Daily', /Level [0-4] of 4$/]]) {
+    await views.getByRole('button', { name }).click();
+    await activity.getByRole('slider', { name: name + ' token activity' }).waitFor();
+    assert.equal(await views.getByRole('button', { pressed: true }).innerText(), name);
+    assert.match(await chart.getAttribute('aria-valuetext'), detail);
+    assert.equal(await chart.locator('[data-level]').count(), name === 'Daily' ? days : 52 * 7);
+  }
+  for (const [key, value] of [['Home', 1], ['ArrowDown', 2], ['ArrowRight', 9], ['End', days]]) {
+    await chart.press(key);
+    assert.equal(await chart.getAttribute('aria-valuenow'), String(value));
+    assert.ok(await activity.getByText(await chart.getAttribute('aria-valuetext'), { exact: true }).isVisible());
+  }
+  await chart.blur();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 }
 async function checkWriting(page) {
   assert.deepEqual(await hrefs(page.locator('.writing-list a')), writingRoutes);
@@ -598,7 +632,7 @@ try {
   await configurePage(nojs);
   await nojs.goto(base, { waitUntil: 'domcontentloaded' });
   await checkNavigation(nojs, '/');
-  await checkHome(nojs);
+  await checkHome(nojs, { interactive: false });
   await nojs.goto(base + '/writing', { waitUntil: 'domcontentloaded' });
   await checkNavigation(nojs, '/writing');
   await checkWriting(nojs);

@@ -92,13 +92,14 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
-  .home-shell[data-page="home"] :is(.home-header, .profile-intro p, .profile-projects) {
+  .home-shell[data-page="home"] :is(.home-header, .profile-intro p, .profile-projects, #token-activity) {
     animation: arrive .6s cubic-bezier(.22, 1, .36, 1) var(--delay, 0s) backwards;
   }
   .profile-intro p:nth-child(1) { --delay: .08s; }
   .profile-intro p:nth-child(2) { --delay: .16s; }
   .profile-intro p:nth-child(3) { --delay: .24s; }
   .profile-projects { --delay: .32s; }
+  #token-activity { --delay: .4s; }
 }
 
 .collection-preview { border-top: .5px solid var(--line); }

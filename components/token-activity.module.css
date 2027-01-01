@@ -1,0 +1,79 @@
+.activity {
+  container-type: inline-size;
+  --inactive: #303030;
+  --track: #1e1e1e;
+  --low: #013566;
+  --medium: #004f99;
+  --high: #0285ff;
+  --peak: #66b5ff;
+}
+
+:global(html[data-theme="light"]) .activity {
+  --inactive: #e8e8e8;
+  --track: #f0f0f0;
+  --low: #c4e2ff;
+  --medium: #7fbeff;
+  --high: #207fe0;
+  --peak: #004f99;
+}
+
+.header, .months, .caption, .views {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.header, .caption { flex-wrap: wrap; gap: .375rem .75rem; }
+.views { gap: .875rem; }
+.views button {
+  padding: .25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--small);
+  letter-spacing: -.2px;
+}
+.views button:is(:hover, [aria-pressed="true"]) { color: var(--heading); }
+
+.chart {
+  display: grid;
+  grid-template: repeat(7, 1fr) / repeat(52, 1fr);
+  grid-auto-flow: column;
+  aspect-ratio: 1471 / 193;
+  gap: .43cqi;
+  margin-top: 1rem;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.chart span { border-radius: 33%; background: var(--track); }
+.chart[data-view="daily"] [data-level="0"] { background: var(--inactive); }
+.chart [data-level="1"] { background: var(--low); }
+.chart [data-level="2"] { background: var(--medium); }
+.chart [data-level="3"] { background: var(--high); }
+.chart [data-level="4"] { background: var(--peak); }
+.chart:focus-visible { outline: 1px solid var(--ink); outline-offset: 5px; }
+.selected { outline: 1px solid var(--heading); }
+
+.months, .caption {
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.5;
+  letter-spacing: -.12px;
+  margin-top: .625rem;
+}
+.months { font-size: clamp(.625rem, 2.8cqi, .75rem); }
+.caption { font-variant-numeric: tabular-nums; }
+.caption a:hover { color: var(--heading); }
+
+@container (max-width: 22rem) {
+  .views { gap: .625rem; }
+  .views button { font-size: .8125rem; }
+  .caption { font-size: .6875rem; }
+}
+
+@media (scripting: none) {
+  .views { display: none; }
+  .chart { cursor: default; }
+}
