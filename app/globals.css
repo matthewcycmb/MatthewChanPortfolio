@@ -65,7 +65,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .profile-projects ul, .writing-list { display: grid; gap: 1rem; margin-top: 1.75rem; }
 .profile-projects li {
   display: grid;
-  grid-template-columns: 1.25rem 7rem minmax(0, 1fr);
+  grid-template-columns: 1.25rem 9rem minmax(0, 1fr);
   align-items: baseline;
   gap: 1rem;
 }

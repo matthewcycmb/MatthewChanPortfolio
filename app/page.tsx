@@ -14,7 +14,9 @@ export default function Home() {
       <ul role="list">
         {selectedProjects.map(({ name, href, icon, story }) => <li key={name}>
           <Image src={icon.src} alt="" width={14} height={14} />
-          <Link href={href}>{name}</Link>
+          {href.startsWith('https:')
+            ? <a href={href} target="_blank" rel="noreferrer">{name}</a>
+            : <Link href={href}>{name}</Link>}
           <Story slug={story} />
         </li>)}
       </ul>

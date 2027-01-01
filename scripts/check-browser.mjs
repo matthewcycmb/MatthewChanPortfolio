@@ -15,7 +15,7 @@ const report = { externalPlayersTested: testEmbeds, layouts: [], reading: [], er
 const navRoutes = ['/about', '/work', '/timeline', '/pokemon'];
 const profileRoutes = ['/', ...navRoutes, '/writing'];
 const routes = [...profileRoutes, '/work/konvo', '/work/hall-of-hacks', '/work/coverlane', '/work/konvo/onboarding'];
-const projectRoutes = ['/work/konvo', '/work/coverlane', '/work/hall-of-hacks'];
+const projectRoutes = ['/work/konvo', '/work/coverlane', '/work/hall-of-hacks', 'https://www.instagram.com/matthewasherelol/'];
 const writingRoutes = [
   'december-10-2026', 'november-29-2026', 'october-28-2026', 'october-16-18-2026',
   'september-2026', 'september-1-2026', 'august-2026', 'july-2026',
@@ -55,17 +55,21 @@ async function checkHome(page) {
     '/work/konvo', '/work/coverlane', 'https://www.instagram.com/matthewasherelol/',
   ]);
   assert.match(paragraphs[0], /It has 40,000\+ downloads\.$/);
-  assert.match(paragraphs[1], /400K\+/);
+  assert.match(paragraphs[1], /with 400K\+ combined followers/);
   assert.equal(await intro.locator('p').nth(2).locator('br').count(), 1);
   assert.equal(paragraphs[2], 'When I have time, I make videos on Instagram, where I have 12,800+ followers and\n10.2 million views. Feel free to check out my account here.');
   const account = intro.getByRole('link', { name: 'here', exact: true });
   assert.equal(await account.getAttribute('href'), 'https://www.instagram.com/matthewasherelol/');
   assert.equal(await account.evaluate(link => getComputedStyle(link).textDecorationLine), 'underline');
-  assert.deepEqual(await hrefs(page.locator('.profile-projects a')), projectRoutes);
+  const projectLinks = page.locator('.profile-projects a');
+  assert.deepEqual(await hrefs(projectLinks), projectRoutes);
+  assert.equal(await projectLinks.last().innerText(), 'matthewasherelol');
+  assert.equal(await projectLinks.last().getAttribute('target'), '_blank');
   assert.deepEqual(await page.locator('.profile-projects li p').allInnerTexts(), [
     'Instagram without Reels, and only your messages.',
     'The Spotify for Instagram Music Cover Artists.',
     'A database of 50+ winning hackathon projects.',
+    '12.8K followers and 10.2M+ views on Instagram.',
   ]);
   assert.equal(await page.locator('.profile-writing, .writing-list').count(), 0);
   assert.equal(await page.getByRole('heading', { name: 'Latest writing' }).count(), 0);

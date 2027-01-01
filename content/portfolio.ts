@@ -86,6 +86,7 @@ export const selectedProjects = [
   { name: 'Konvo', href: '/work/konvo', icon: photos.konvoIcon, story: 'profile-konvo' },
   { name: coverlane.name, href: coverlane.href, icon: photos.coverlane, story: 'profile-coverlane' },
   { name: 'Hall of Hacks', href: '/work/hall-of-hacks', icon: photos.hallOfHacksIcon, story: 'profile-hall-of-hacks' },
+  { name: 'matthewasherelol', href: links.instagram, icon: photos.instagramLogo, story: 'profile-instagram' },
 ];
 
 export const hallOfHacksJournal = {
